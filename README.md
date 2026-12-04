@@ -1,61 +1,42 @@
 # 考研英语二 · 学习台
 
-一个可离线使用的考研备考工作台，内置 2010–2026 年历年真题共 **153 篇**，支持点词查释义、刷生词和记录学习进度。
+内置 2010–2026 年 **153 篇考研英语二真题**，支持交卷后中英对照复盘、离线查词、生词复习和学习统计。
 
-**v9** 新增阅读交卷中英对照、练习草稿和 Android APK。完整更新说明以 `v8-merged`为对照。[查看更新记录](CHANGELOG.md)
+**[在线练习](https://houxinjin774.github.io/English2/) · [下载 Android APK v1.1](https://github.com/houxinjin774/English2/releases/download/v9/English2-android-v1.1.apk) · [v9 发布说明](https://github.com/houxinjin774/English2/releases/tag/v9)**
 
-- 在线使用：**https://houxinjin774.github.io/English2/**
-- Android APK：在 Android 7.0 或更新版本上打开 APK 安装。构建方法见 [Android 构建说明](android/README.md)。
-- 网页版安装：在 Android 的 Chrome 或 Edge 中打开网页版，从浏览器菜单选择「安装应用」或「添加到主屏幕」。
+## 开始使用
 
-## 功能总览
+- **网页版** 打开学习台，选择题型和年份即可开始练习。Android 上也可以通过 Chrome 或 Edge 的菜单将网页版添加到主屏幕。[打开学习台](https://houxinjin774.github.io/English2/)
+- **Android 应用** 在 Android 7.0 或更新版本上下载并打开 `English2-android-v1.1.apk`，按系统提示安装。真题和本地词库随包提供。[查看 GitHub 下载页](https://github.com/houxinjin774/English2/releases/tag/v9)
+- **迁移进度** 网页版和 Android 应用各自保存学习记录。换设备或切换安装方式时，在「数据管理」导出 JSON 备份，再到新设备导入。
 
-| 模块 | 说明 |
-| --- | --- |
-| 真题练习 | 按题型和年份筛选，自动判分、自评、查看错题和译文，点击英文单词查释义 |
-| 生词本 | 卡片式刷词（不认识/模糊/认识），自动发音，队列自动聚焦未掌握单词 |
-| 学习统计 | 累计练习、客观正确率、题型掌握度、近 7 天趋势、薄弱提醒、连续打卡 |
-| 学习工具 | 每日计划、目标打卡、周报和专注时钟。专注时长可以记到目标打卡。 |
+## 学习功能
 
-## 使用方式
+- **真题练习** 客观题自动判分，翻译和写作可自评。练习可暂存续做，阅读交卷页可逐段对照原文、译文和答案解析。
+- **点词与生词本** 阅读时点击单词可查释义、加入生词本。内置 1,500 条离线释义和 300 条词形映射。
+- **学习记录** 学习统计显示练习次数、得分率和近 7 天趋势。学习工具提供每日计划、目标打卡、周报和专注时钟。
 
-网页版可以直接打开 `kaoyan-english.html`，也可以通过静态服务器托管。网页版和 Android 应用分别保存学习记录，可以通过「数据管理」里的 JSON 备份迁移。
+## 版本记录
 
-阅读理解和新题型支持点词查释义。新增的离线词库包含 1,500 条释义和 300 条词形对应。本地找不到释义时可联网查询，查询结果会缓存起来。
-
-阅读交卷后可逐段对照原文和译文，在同一页复习所选答案、正确答案和解析。原文仍可点词查释义。
-
-答到一半可以「暂存并返回」，下次在练习页选择「继续练习」。草稿保存在当前浏览器或 Android 应用内，切换模块时会暂停答题计时。
-
-## 目录结构
-
-```
-kaoyan-english.html   # 全部界面与逻辑（单文件应用）
-index.html            # 根地址跳转页
-manifest.json / sw.js / icon-*.png   # PWA（安卓可安装）
-papers/*.json         # 历年真题原始数据（已内联进 HTML，作为数据源存档）
-android/              # 打包 Android APK 的源码与构建脚本
-```
-
-## 版本与回退
-
-| 版本 | Tag | 说明 |
+| 版本 | 内容 | 查看 |
 | --- | --- | --- |
-| v9 | `v9` | 阅读复盘、答题草稿、离线词典与 Android 1.1 |
-| v8 融合版 | `v8-merged` | 加入目标打卡与专注时钟 |
-| v7 独立版（融合前） | `v7-premerge` | 真题 + 生词 + 统计 |
+| v9 | 阅读复盘、答题草稿、离线词典和 Android v1.1 | [发布说明与下载](https://github.com/houxinjin774/English2/releases/tag/v9) |
+| v8 融合版 | 加入目标打卡、专注时钟和 PWA | [v8-merged 源码](https://github.com/houxinjin774/English2/tree/v8-merged) |
+| v7 独立版 | 真题练习、生词本和学习统计 | [v7-premerge 源码](https://github.com/houxinjin774/English2/tree/v7-premerge) |
 
-可以从 GitHub 仓库的 Tags 页面下载对应版本的源码，或在本地使用 `git switch --detach v8-merged` 查看 v8。
+`v9` 是仓库版本，`1.1` 是 Android 安装包版本。v9 的变化以 `v8-merged`为基准。[完整更新记录](CHANGELOG.md)
 
-## 更新记录
+## 开发与资料
 
-- **v9** 新增阅读交卷对照、答题草稿、离线词典和 Android APK，并将计划、打卡与专注时钟集中到「学习工具」。[与 v8 的详细差异](CHANGELOG.md)
-- **v8**：融合 random-clock（随机提示音专注时钟）与 learning-goal-dashboard（学习目标看板）。新增「目标打卡」「专注时钟」两个模块，导航扩为五页签；专注时长可一键记入目标打卡；删除原两项目的 早期在线表依赖、「我的」页与冗余品牌页；全站统一 v7 冷灰+翡翠绿设计体系；新增 PWA 支持（安卓可安装、离线可用）。
-- **v7**：UI 全面重构为「冷灰 + 翡翠绿 + 全无衬线」，新增深色模式；生词本升级为刷词卡片模式；补齐 2024/2025 年 10 篇真题（143 → 153 篇）；初试倒计时动态化。
-- **v6**：视觉精修与交互升级，修复初始化渲染中断、翻译/完形数据结构不兼容、生词事件缺失等缺陷。
+网页版可以直接打开 `kaoyan-english.html`，也可以部署到静态服务器。GitHub Pages 从 `main` 的根目录部署。
 
-## 数据来源
+| 文件或目录 | 用途 |
+| --- | --- |
+| `index.html`、`kaoyan-english.html` | 网页入口和学习台，练习数据与离线词库随 HTML 提供 |
+| `manifest.json`、`sw.js`、`icon-*.png` | 网页安装、图标和离线缓存 |
+| `android/` | [Android 构建与签名说明](android/README.md) |
+| `papers/` | [原题数据与早期题库快照](papers/README.md) |
+| `tools/` | [离线词典生成脚本](tools/build-passage-dictionary.py) |
+| `schema.json` | 早期数据库字段定义，作为历史资料保存 |
 
-真题数据源自[懒笔记考研英语真题站](https://english-exam.lazynote.cn/kaoyan/)公开资源，答案与解析逐题核对整理。
-
-离线释义选自 MIT 许可发布的 ECDICT 数据。原始许可随 HTML 中的词典一并分发。[ECDICT 数据和许可](https://github.com/skywind3000/ECDICT/tree/39cfb9672c0906b63569e0453c2e6abfb9ab182a) · [词典生成脚本](tools/build-passage-dictionary.py)
+真题来自懒笔记考研英语真题站公开资源。离线释义选自 MIT 许可发布的 ECDICT 数据，许可随 HTML 中的词典一并分发。[真题来源](https://english-exam.lazynote.cn/kaoyan/) · [ECDICT 数据和许可](https://github.com/skywind3000/ECDICT/tree/39cfb9672c0906b63569e0453c2e6abfb9ab182a)
