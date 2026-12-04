@@ -24,7 +24,7 @@
 | v8 融合版 | 加入目标打卡、专注时钟和 PWA | [v8-merged 源码](https://github.com/houxinjin774/English2/tree/v8-merged) |
 | v7 独立版 | 真题练习、生词本和学习统计 | [v7-premerge 源码](https://github.com/houxinjin774/English2/tree/v7-premerge) |
 
-`v9` 是仓库版本，`1.1` 是 Android 安装包版本。v9 的变化以 `v8-merged`为基准。[完整更新记录](CHANGELOG.md)
+`v9` 是仓库版本，`1.1` 是 Android 安装包版本。v9 的变化以最初的 `v8-merged` 为基准。[完整更新记录](CHANGELOG.md)
 
 ## 开发与资料
 
@@ -35,8 +35,8 @@
 | `index.html`、`kaoyan-english.html` | 网页入口和学习台，练习数据与离线词库随 HTML 提供 |
 | `manifest.json`、`sw.js`、`icon-*.png` | 网页安装、图标和离线缓存 |
 | `android/` | [Android 构建与签名说明](android/README.md) |
-| `papers/` | [原题数据与早期题库快照](papers/README.md) |
 | `tools/` | [离线词典生成脚本](tools/build-passage-dictionary.py) |
-| `schema.json` | 早期数据库字段定义，作为历史资料保存 |
+
+原始真题资料和早期题库快照集中在 `v9` 标签下。[查看题库归档](https://github.com/houxinjin774/English2/tree/v9/papers)
 
 真题来自懒笔记考研英语真题站公开资源。离线释义选自 MIT 许可发布的 ECDICT 数据，许可随 HTML 中的词典一并分发。[真题来源](https://english-exam.lazynote.cn/kaoyan/) · [ECDICT 数据和许可](https://github.com/skywind3000/ECDICT/tree/39cfb9672c0906b63569e0453c2e6abfb9ab182a)

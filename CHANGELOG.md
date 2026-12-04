@@ -2,7 +2,7 @@
 
 ## v9
 
-以下变更以 最初的 v8 融合版 为基准。Android 安装包版本为 1.1。[v8 基准版本](https://github.com/houxinjin774/English2/tree/v8-merged) · [GitHub 代码对比](https://github.com/houxinjin774/English2/compare/v8-merged...v9)
+以下变更以最初的 v8 融合版为基准。Android 安装包版本为 1.1。[v8 基准版本](https://github.com/houxinjin774/English2/tree/v8-merged) · [GitHub 代码对比](https://github.com/houxinjin774/English2/compare/v8-merged...v9)
 
 ### 真题练习与复盘
 
