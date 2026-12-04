@@ -2,12 +2,12 @@
 
 内置 2010–2026 年 **153 篇考研英语二真题**，支持交卷后中英对照复盘、离线查词、生词复习和学习统计。
 
-**[在线练习](https://houxinjin774.github.io/English2/) · [下载 Android APK v1.1](https://github.com/houxinjin774/English2/releases/download/v9/English2-android-v1.1.apk) · [v9 发布说明](https://github.com/houxinjin774/English2/releases/tag/v9)**
+**[在线练习](https://houxinjin774.github.io/English2/) · [下载安卓版 APK](https://github.com/houxinjin774/English2/releases/download/v9/English2-v9.apk) · [v9 发布说明](https://github.com/houxinjin774/English2/releases/tag/v9)**
 
 ## 开始使用
 
 - **网页版** 打开学习台，选择题型和年份即可开始练习。Android 上也可以通过 Chrome 或 Edge 的菜单将网页版添加到主屏幕。[打开学习台](https://houxinjin774.github.io/English2/)
-- **Android 应用** 在 Android 7.0 或更新版本上下载并打开 `English2-android-v1.1.apk`，按系统提示安装。真题和本地词库随包提供。[查看 GitHub 下载页](https://github.com/houxinjin774/English2/releases/tag/v9)
+- **Android 应用** 在 Android 7.0 或更新版本上下载并打开 `English2-v9.apk`，按系统提示安装。真题和本地词库随包提供。[查看 GitHub 下载页](https://github.com/houxinjin774/English2/releases/tag/v9)
 - **迁移进度** 网页版和 Android 应用各自保存学习记录。换设备或切换安装方式时，在「数据管理」导出 JSON 备份，再到新设备导入。
 
 ## 学习功能
@@ -20,11 +20,11 @@
 
 | 版本 | 内容 | 查看 |
 | --- | --- | --- |
-| v9 | 阅读复盘、答题草稿、离线词典和 Android v1.1 | [发布说明与下载](https://github.com/houxinjin774/English2/releases/tag/v9) |
+| v9 | 阅读复盘、答题草稿、离线词典与备份改进 | [发布说明与下载](https://github.com/houxinjin774/English2/releases/tag/v9) |
 | v8 融合版 | 加入目标打卡、专注时钟和 PWA | [v8-merged 源码](https://github.com/houxinjin774/English2/tree/v8-merged) |
 | v7 独立版 | 真题练习、生词本和学习统计 | [v7-premerge 源码](https://github.com/houxinjin774/English2/tree/v7-premerge) |
 
-`v9` 是仓库版本，`1.1` 是 Android 安装包版本。v9 的变化以最初的 `v8-merged` 为基准。[完整更新记录](CHANGELOG.md)
+v9 的变化以最初的 `v8-merged` 为基准。[完整更新记录](CHANGELOG.md)
 
 ## 开发与资料
 

@@ -2,7 +2,7 @@
 
 ## v9
 
-以下变更以最初的 v8 融合版为基准。Android 安装包版本为 1.1。[v8 基准版本](https://github.com/houxinjin774/English2/tree/v8-merged) · [GitHub 代码对比](https://github.com/houxinjin774/English2/compare/v8-merged...v9)
+以下变更以最初的 v8 融合版为基准。[v8 基准版本](https://github.com/houxinjin774/English2/tree/v8-merged) · [GitHub 代码对比](https://github.com/houxinjin774/English2/compare/v8-merged...v9)
 
 ### 真题练习与复盘
 
@@ -18,15 +18,15 @@
 - 学习统计按本地日历计算本周和近七天。客观题展示练习次数与得分率，翻译和写作使用五分自评。只记录学习时长的打卡也会计入连续打卡。
 - 调整桌面和手机的阅读布局、主题对比度、导航图标及键盘焦点。完成的待打卡专注时长可以在刷新后继续使用。
 
-### Android、备份与离线
+### 安装、备份与离线
 
-- 支持构建可离线使用的 Android APK，适用于 Android 7.0 及以上。应用返回键可关闭弹层或返回上一练习页面，支持通过 JSON 在网页和 APK 之间迁移学习记录。[Android 构建说明](android/README.md)
+- 应用返回键可关闭弹层或返回上一练习页面。[Android 构建说明](android/README.md)
 - JSON 备份扩展至目标、打卡、周报与专注设置和统计。导入会合并数据，兼容 v1 备份。恢复旧备份时可跳过无效真题并继续恢复有效进度。
 - PWA 缓存按项目路径隔离，保留上一次成功加载的页面，支持在 GitHub Pages 的项目子路径断网进入。
 
 ### 验证
 
-已用桌面和移动尺寸的 Chromium 验证交卷复盘、草稿恢复、断网查词、判分与备份。Android 1.1 安装包通过签名和内嵌资源校验。安卓真机安装与系统文件选择器待实机验证。
+已用桌面和移动尺寸的 Chromium 验证交卷复盘、草稿恢复、断网查词、判分与备份。安卓版安装包通过签名和内嵌资源校验。安卓真机安装与系统文件选择器待实机验证。
 
 ## v8 融合版
 
