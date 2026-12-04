@@ -1,56 +1,73 @@
-/* 考研英语二 · 学习台 Service Worker：离线缓存 + 页面导航网络优先 */
-const CACHE = 'ky2-v8';
-const ASSETS = [
-  './',
-  './index.html',
-  './kaoyan-english.html',
+/* 考研英语二 · 学习台 Service Worker */
+const SCOPE = new URL(self.registration.scope);
+const CACHE_PREFIX = `english2:${SCOPE.pathname}:`;
+const CACHE = `${CACHE_PREFIX}3`;
+const LEGACY_CACHE = 'ky2-v8';
+const PAGES = new Set(['./', './index.html', './kaoyan-english.html'].map(appUrl));
+const ASSETS = new Set([
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png'
-];
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+].map(appUrl));
+
+function appUrl(path) {
+  return new URL(path, SCOPE).href;
+}
+
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll([...PAGES, ...ASSETS]);
+    await self.skipWaiting();
+  })());
 });
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys()
-      .then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
-});
-self.addEventListener('fetch', (e) => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== location.origin) return;
-  const isNav = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
-  if (isNav) {
-    /* 页面：网络优先，离线回缓存 */
-    e.respondWith(
-      fetch(req)
-        .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, clone));
-          return res;
-        })
-        .catch(() => caches.match(req).then((hit) => hit || caches.match('./kaoyan-english.html')))
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    const obsolete = names.filter((name) =>
+      name !== CACHE && (name.startsWith(CACHE_PREFIX) || name === LEGACY_CACHE)
     );
+    await Promise.all(obsolete.map((name) => caches.delete(name)));
+    await self.clients.claim();
+  })());
+});
+
+async function readCached(url) {
+  try {
+    const cache = await caches.open(CACHE);
+    return await cache.match(url);
+  } catch {
+    return undefined;
+  }
+}
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  url.search = '';
+  url.hash = '';
+  const isNavigation = request.mode === 'navigate';
+  const tracked = isNavigation ? PAGES : ASSETS;
+  if (!tracked.has(url.href)) return;
+
+  const network = fetch(request);
+  event.waitUntil(network.then(async (response) => {
+    if (!response.ok || response.redirected) return;
+    const copy = response.clone();
+    const cache = await caches.open(CACHE);
+    await cache.put(url.href, copy);
+  }).catch(() => {}));
+
+  // 页面优先联网。图标和清单可先从缓存读取，后台更新。
+  if (isNavigation) {
+    event.respondWith(network.catch(async () => (await readCached(url.href)) || Response.error()));
   } else {
-    /* 静态资源：缓存优先，后台更新 */
-    e.respondWith(
-      caches.match(req).then((hit) => {
-        const fetching = fetch(req)
-          .then((res) => {
-            if (res && res.ok) {
-              const clone = res.clone();
-              caches.open(CACHE).then((c) => c.put(req, clone));
-            }
-            return res;
-          })
-          .catch(() => hit);
-        return hit || fetching;
-      })
-    );
+    event.respondWith(readCached(url.href)
+      .then((cached) => cached || network)
+      .catch(() => Response.error()));
   }
 });
