@@ -40,6 +40,8 @@ public final class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String PAGE_PATH = "/assets/kaoyan-english.html";
     private static final String APP_URL = "https://" + HOST + PAGE_PATH;
+    private static final String YOUDAO_HOST = "dict.youdao.com";
+    private static final String YOUDAO_RESULT_PATH = "/result";
     private static final Uri EXPORT_COMMAND = Uri.parse("english2://export-backup");
     private static final int OPEN_BACKUP = 1;
     private static final int SAVE_BACKUP = 2;
@@ -147,6 +149,30 @@ public final class MainActivity extends Activity {
         return "about:srcdoc".equals(url.toString()) || "about:blank".equals(url.toString());
     }
 
+    private static String youdaoWord(Uri url) {
+        if (!"https".equals(url.getScheme()) || !YOUDAO_HOST.equals(url.getEncodedAuthority())
+                || !YOUDAO_RESULT_PATH.equals(url.getEncodedPath()) || url.getEncodedFragment() != null) {
+            return null;
+        }
+        String query = url.getEncodedQuery();
+        if (query == null || query.length() > 256 || query.split("&", -1).length != 2) return null;
+        String word = url.getQueryParameter("word");
+        if (!"en".equals(url.getQueryParameter("lang")) || word == null || word.length() > 80
+                || !word.matches("[a-z]+(?:'[a-z]+)*")) return null;
+        return word;
+    }
+
+    private void openYoudao(String word) {
+        Uri url = new Uri.Builder().scheme("https").authority(YOUDAO_HOST).path(YOUDAO_RESULT_PATH)
+                .appendQueryParameter("word", word).appendQueryParameter("lang", "en").build();
+        Intent intent = new Intent(Intent.ACTION_VIEW, url).addCategory(Intent.CATEGORY_BROWSABLE);
+        try {
+            startActivity(intent);
+        } catch (ActivityNotFoundException | SecurityException error) {
+            message("无法打开有道词典，请检查系统浏览器");
+        }
+    }
+
     private final class AppClient extends WebViewClient {
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
@@ -156,7 +182,14 @@ public final class MainActivity extends Activity {
                 if (view.getUrl() != null && isAppPage(Uri.parse(view.getUrl()))) startExport();
                 return true;
             }
-            return !isAppPage(url);
+            if (isAppPage(url)) return false;
+            String currentPage = view.getUrl();
+            if (request.hasGesture() && !request.isRedirect() && "GET".equals(request.getMethod())
+                    && currentPage != null && isAppPage(Uri.parse(currentPage))) {
+                String word = youdaoWord(url);
+                if (word != null) openYoudao(word);
+            }
+            return true;
         }
 
         @Override
@@ -165,7 +198,7 @@ public final class MainActivity extends Activity {
             if (isAppOrigin(url)) return serveAsset(url, request.getMethod());
             if (isLocalFrame(url) || url.equals(selectedBackup)) return null;
             if (!request.isForMainFrame() && "GET".equals(request.getMethod())
-                    && "https".equals(url.getScheme()) && "dict.youdao.com".equals(url.getAuthority())
+                    && "https".equals(url.getScheme()) && YOUDAO_HOST.equals(url.getAuthority())
                     && "/suggest".equals(url.getEncodedPath())) return null;
             return errorResponse(403, "Forbidden");
         }

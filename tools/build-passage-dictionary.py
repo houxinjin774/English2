@@ -20,6 +20,10 @@ FORM_NOTE = re.compile(
     re.IGNORECASE,
 )
 DOMAIN_NOTE = re.compile(r'^(?:[a-z]{1,4}\.\s+)?\[([^\]]{1,6})\]')
+PHONETIC_MARKS = str.maketrans({
+    "'": 'ˈ', '.': 'ˌ', ':': 'ː', 'ә': 'ə', 'є': 'ɛ', 'ε': 'ɛ', 'g': 'ɡ',
+})
+SINGLE_PHONETIC = re.compile(r'[a-zɑæʌɒɛɜɚɝəɪɔʊʃʒθðŋɡʧʤɹɾˌˈː]{1,80}')
 MAX_DEFINITIONS = 1500
 MAX_INFLECTIONS = 300
 MAX_GLOSS_BYTES = 96
@@ -86,6 +90,16 @@ def parse_definition(row):
     return concise_translation(lines, lemma), lemma
 
 
+def parse_phonetic(value):
+    value = value.strip()
+    # ECDICT uses dots for secondary stress and also to separate pronunciations.
+    # Keep the stress reading only alongside legacy primary stress.
+    if '.' in value and ("'" not in value or value.count('.') != 1):
+        return ''
+    phonetic = value.translate(PHONETIC_MARKS)
+    return phonetic if SINGLE_PHONETIC.fullmatch(phonetic) else ''
+
+
 def preferred(dictionary, key, value, is_lowercase):
     if key not in dictionary or is_lowercase:
         dictionary[key] = value
@@ -133,7 +147,16 @@ def main(html_file, csv_file, output):
     eligible_forms.sort(key=lambda word: (-token_frequencies[word], word))
     inflections = {form: forms[form] for form in sorted(eligible_forms[:MAX_INFLECTIONS])}
 
-    extract = {'definitions': definitions, 'inflections': inflections}
+    lookup_keys = base_keys | inflections.keys()
+    phonetics = {}
+    for key, row in dictionary_rows(csv_file):
+        if key in lookup_keys:
+            phonetic = parse_phonetic(row['phonetic'])
+            if phonetic:
+                preferred(phonetics, key, phonetic, row['word'] == key)
+    phonetics = dict(sorted(phonetics.items()))
+
+    extract = {'definitions': definitions, 'inflections': inflections, 'phonetics': phonetics}
     data = json.dumps(extract, ensure_ascii=False, indent=2).replace('<', r'\u003c') + '\n'
     Path(output).write_text(data, encoding='utf-8')
 
@@ -146,7 +169,8 @@ def main(html_file, csv_file, output):
     print(f'Original direct, types/tokens: {count(built_in)}')
     print(f'Original + new direct, types/tokens: {count(base_keys)}')
     print(f'Original + new + inflections, types/tokens: {count(base_keys | inflections.keys())}')
-    print(f'{len(definitions)} definitions, {len(inflections)} inflection aliases, {len(data.encode("utf-8"))} JSON bytes')
+    print(f'{len(definitions)} definitions, {len(inflections)} inflection aliases, '
+          f'{len(phonetics)} phonetics, {len(data.encode("utf-8"))} JSON bytes')
 
 
 if __name__ == '__main__':

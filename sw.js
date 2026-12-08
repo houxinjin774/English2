@@ -1,7 +1,7 @@
 /* 考研英语二 · 学习台 Service Worker */
 const SCOPE = new URL(self.registration.scope);
 const CACHE_PREFIX = `english2:${SCOPE.pathname}:`;
-const CACHE = `${CACHE_PREFIX}4`;
+const CACHE = `${CACHE_PREFIX}5`;
 const LEGACY_CACHE = 'ky2-v8';
 const PAGES = new Set(['./', './index.html', './kaoyan-english.html'].map(appUrl));
 const ASSETS = new Set([

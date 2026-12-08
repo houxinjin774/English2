@@ -230,19 +230,49 @@ html[data-theme="dark"] .paper-item .done-badge{color:var(--accent)}
 .passage-card .pc-head .t{font-size:12px;font-weight:700;color:var(--ink)}
 .passage-card .pc-head .toggle-zh{font-size:12px;color:var(--accent-strong);font-weight:600}
 html[data-theme="dark"] .passage-card .pc-head .toggle-zh{color:var(--accent)}
-.passage-pop{position:fixed;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;box-shadow:var(--shadow-lg);font-size:13px;z-index:50;width:280px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto;animation:pop .18s ease-out}
+.passage-pop{position:fixed;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;box-shadow:var(--shadow-lg);font-size:13px;z-index:50;width:290px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto;animation:pop .18s ease-out}
 @keyframes pop{from{opacity:0;transform:translateY(4px) scale(.98)}to{opacity:1;transform:none}}
-.passage-pop .hw{font-size:17px;font-weight:800;color:var(--accent-strong);margin-bottom:4px;overflow-wrap:anywhere}
-html[data-theme="dark"] .passage-pop .hw{color:var(--accent)}
-.passage-pop .zh{color:var(--ink);line-height:1.7;margin:4px 0 10px;font-size:13.5px;white-space:pre-line;overflow-wrap:anywhere}
-.passage-pop .pp-source{color:var(--ink2);font-size:11px;margin:-4px 0 8px}
+.pp-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.passage-pop .hw{font-size:18px;font-weight:800;color:var(--accent-strong);overflow-wrap:anywhere}
+.passage-pop .zh{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;color:var(--ink);line-height:1.65;margin:2px 0 12px;font-size:14px;white-space:pre-line;overflow-wrap:anywhere}
 .passage-pop .pp-row{display:flex;gap:6px}
-.passage-pop .pp-btn{flex:1;padding:8px;border-radius:9px;font-size:13px;min-height:36px;font-weight:600;transition:opacity .15s}
+.passage-pop .pp-btn{flex:1;padding:6px;border-radius:9px;font-size:13px;min-height:44px;font-weight:600;transition:opacity .15s}
 .passage-pop .pp-btn:hover{opacity:.85}
-.passage-pop .pp-close{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.pp-close,.pd-close{flex:none;width:40px;height:40px;border-radius:9px;font-size:22px;line-height:1;color:var(--ink2)}
+.pp-close:hover,.pd-close:hover{background:var(--bg)}
+.passage-pop .pp-more{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .passage-pop .pp-add{background:var(--accent);color:#fff}
 html[data-theme="dark"] .passage-pop .pp-add{color:#052e22}
 .passage-pop .pp-add:disabled{opacity:.55;cursor:default}
+.passage-details{position:fixed;inset:0;margin:auto;padding:0;width:min(560px,calc(100% - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:hidden;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg)}
+.passage-details::backdrop{background:rgba(10,26,21,.48)}
+body.passage-details-open{overflow:hidden}
+.pd-layout{display:grid;grid-template-rows:auto minmax(0,1fr);max-height:inherit}
+.pd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:18px 20px 14px;background:var(--accent-soft);border-bottom:1px solid var(--accent-line)}
+.pd-word{min-width:0}
+.pd-word h2{font-weight:800;font-size:clamp(24px,6vw,34px);line-height:1.2;color:var(--accent-strong);overflow-wrap:anywhere}
+.pd-pronunciation{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:var(--ink2);font-size:14px;margin-top:5px}
+.pd-speak,.pd-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;color:var(--accent-strong);border-radius:8px;min-height:42px;padding:6px 10px;background:var(--accent-soft);text-decoration:none}
+.pd-speak{background:var(--card);border:1px solid var(--accent-line)}
+.pd-speak svg,.pd-link svg{width:16px;height:16px;flex:none}
+.pd-speak:hover,.pd-link:hover{box-shadow:inset 0 0 0 1px var(--accent-line)}
+.pd-body{overflow:auto;overscroll-behavior:contain;padding:16px 20px 20px;overflow-wrap:anywhere}
+.pd-body section+section{margin-top:16px}
+.pd-body h3{font-size:13px;color:var(--ink2);margin-bottom:4px}
+.pd-definition{font-size:16px;font-weight:650;white-space:pre-line}
+.pd-meta{margin-top:5px;font-size:12px;color:var(--ink2)}
+.pd-note{padding:10px 12px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--bg)}
+.pd-note p+p{margin-top:5px}
+.pd-note p[lang="en"]{font-family:var(--reading)}
+.pd-note mark{background:var(--accent-soft);color:var(--accent-strong);font-weight:750}
+.pd-phrases{list-style:none;font-size:14px}
+.pd-phrases li+li{margin-top:3px}
+.pd-phrases [lang="en"]{font-weight:650;margin-inline-end:7px}
+.pd-link{margin-top:8px}
+@media (max-width:640px){
+  .pd-head{padding:14px 14px 10px}
+  .pd-body{padding:12px 14px 14px}
+}
 .q-no{font-size:13px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
 .q-no .s{font-size:11px;color:var(--ink3);font-weight:400}
 .q-text{font-size:14.5px;margin-bottom:10px;line-height:1.75}
@@ -2161,7 +2191,9 @@ function chartSvg(type){
    1,500 glosses and 300 inflection links selected from 76 bundled passages.
    Candidate words are ranked by occurrence, then alphabetically. Glosses retain
    up to two source senses within 96 UTF-8 bytes. Inflections come from the
-   source's exchange field or explicit inflection notes. See README for details.
+   source's exchange field or explicit inflection notes. The phonetics map uses
+   single pronunciations from the source's phonetic field, with stress, length
+   and legacy glyphs normalized. See README for details.
 
 MIT License
 
@@ -3989,11 +4021,1552 @@ var PRACTICE_DICT = {
     "worked": "work",
     "wrote": "write",
     "zones": "zone"
+  },
+  "phonetics": {
+    "a": "ei",
+    "ability": "əˈbiliti",
+    "able": "ˈeibl",
+    "about": "əˈbaut",
+    "above": "əˈbʌv",
+    "absorb": "əbˈsɒːb",
+    "absorbed": "əbˈsɒːbd",
+    "academic": "ˌækəˈdemik",
+    "academics": "ækəˈdemɪks",
+    "accepted": "əkˈseptid",
+    "access": "ˈækses",
+    "accomplish": "əˈkʌmpliʃ",
+    "accomplished": "əˈkʌmpliʃt",
+    "according": "əˈkɒːdiŋ",
+    "accordingly": "əˈkɒːdiŋli",
+    "account": "əˈkaunt",
+    "achieve": "əˈtʃiːv",
+    "achieved": "əˈtʃiːvd",
+    "achievement": "əˈtʃiːvmənt",
+    "acknowledge": "əkˈnɒlidʒ",
+    "acknowledged": "əkˈnɒlidʒid",
+    "acres": "ˈeɪkəs",
+    "across": "əˈkrɒs",
+    "act": "ækt",
+    "acting": "ˈæktiŋ",
+    "action": "ˈækʃən",
+    "activity": "ækˈtiviti",
+    "actually": "ˈæktʃuəli",
+    "adapt": "əˈdæpt",
+    "adapting": "əˈdæptiŋ",
+    "add": "æd",
+    "added": "ˈædid",
+    "adding": "ˈædiŋ",
+    "additional": "əˈdiʃənəl",
+    "address": "əˈdres",
+    "addresses": "əˈdresiz",
+    "addressing": "əˈdresiŋ",
+    "adequate": "ˈædikwət",
+    "admissions": "ədˈmɪʃnz",
+    "adolescence": "ˌædəuˈlesəns",
+    "adopt": "əˈdɒpt",
+    "adopted": "əˈdɒptid",
+    "advance": "ədˈvɑːns",
+    "advanced": "ədˈvɑːnst",
+    "advantage": "ədˈvɑːntidʒ",
+    "advertising": "ˈædvətaiziŋ",
+    "advice": "ədˈvais",
+    "affect": "əˈfekt",
+    "affected": "əˈfektid",
+    "affecting": "əˈfektiŋ",
+    "after": "ˈɑːftə",
+    "again": "əˈɡein",
+    "against": "əˈɡeinst",
+    "age": "eidʒ",
+    "agency": "ˈeidʒənsi",
+    "ago": "əˈɡəu",
+    "agree": "əˈɡriː",
+    "agrees": "əˈɡriːz",
+    "agricultural": "ˌæɡriˈkʌltʃərəl",
+    "ahead": "əˈhed",
+    "ai": "ai",
+    "air": "ɛə",
+    "aircraft": "ˈɛəkræft",
+    "alert": "əˈləːt",
+    "alerts": "əˈləːts",
+    "all": "ɒːl",
+    "allow": "əˈlau",
+    "almost": "ˈɒːlməust",
+    "alone": "əˈləun",
+    "along": "əˈlɒŋ",
+    "already": "ɒːlˈredi",
+    "also": "ˈɒːlsəu",
+    "although": "ɒːlˈðou",
+    "always": "ˈɒːlweiz",
+    "am": "æm",
+    "amazon": "ˈæməzɒn",
+    "america": "əˈmerikə",
+    "american": "əˈmerikən",
+    "among": "əˈmʌŋ",
+    "amount": "əˈmaunt",
+    "an": "æn",
+    "analysis": "əˈnæləsis",
+    "ancient": "ˈeinʃənt",
+    "and": "ænd",
+    "andrew": "ˈændruː",
+    "animal": "ˈæniməl",
+    "annual": "ˈænjuəl",
+    "another": "əˈnʌðə",
+    "answer": "ˈɑːnsə",
+    "any": "ˈeni",
+    "apparently": "əˈpærəntli",
+    "application": "ˌæpliˈkeiʃən",
+    "applied": "əˈplaid",
+    "apply": "əˈplai",
+    "approach": "əˈprəutʃ",
+    "approximately": "əˈprɒksimətli",
+    "architects": "ˈɑːkitekts",
+    "architecture": "ˈɑːkitektʃə",
+    "are": "ɑː",
+    "area": "ˈɛəriə",
+    "aren't": "ɑːnt",
+    "argue": "ˈɑːɡju",
+    "argues": "ˈɑːɡjuːz",
+    "argument": "ˈɑːɡjumənt",
+    "around": "əˈraund",
+    "art": "ɑːt",
+    "article": "ˈɑːtikl",
+    "artificial": "ˌɑːtiˈfiʃəl",
+    "arts": "ɑːts",
+    "as": "æz",
+    "ashe": "æʃ",
+    "ask": "ɑːsk",
+    "asking": "ˈɑːskiŋ",
+    "asocial": "eiˈsəuʃəl",
+    "assistant": "əˈsistənt",
+    "assistants": "əˈsɪstənts",
+    "associate": "əˈsəuʃieit",
+    "association": "əˌsəuʃəˈeiʃən",
+    "assume": "əˈsjuːm",
+    "assumed": "əˈsjuːmd",
+    "assuming": "əˈsjuːmiŋ",
+    "at": "æt",
+    "attention": "əˈtenʃən",
+    "attractive": "əˈtræktiv",
+    "attribute": "əˈtribjuːt",
+    "author": "ˈɒːθə",
+    "authors": "ˈɔːθəz",
+    "automatic": "ˌɒːtəˈmætik",
+    "automatically": "ˌɒːtəˈmætikli",
+    "automation": "ˌɒːtəˈmeiʃən",
+    "available": "əˈveiləbl",
+    "average": "ˈævəridʒ",
+    "avoid": "əˈvɒid",
+    "away": "əˈwei",
+    "back": "bæk",
+    "backed": "bækt",
+    "bad": "bæd",
+    "balance": "ˈbæləns",
+    "balanced": "ˈbælənst",
+    "balances": "ˈbælənsiz",
+    "balancing": "ˈbælənsiŋ",
+    "ban": "bæn",
+    "based": "beist",
+    "basic": "ˈbeisik",
+    "be": "biː",
+    "beauty": "ˈbjuːti",
+    "became": "biˈkeim",
+    "because": "biˈkɒːz",
+    "become": "biˈkʌm",
+    "becomes": "biˈkʌmz",
+    "becoming": "biˈkʌmiŋ",
+    "been": "biːn",
+    "before": "biˈfɒː",
+    "began": "biˈɡæn",
+    "begin": "biˈɡin",
+    "beginning": "biˈɡiniŋ",
+    "begun": "biˈɡʌn",
+    "behavior": "biˈheivjə",
+    "behaviors": "bɪheɪˈviːəʊz",
+    "behaviour": "biˈheivjə",
+    "behind": "biˈhaind",
+    "being": "ˈbiːiŋ",
+    "beings": "ˈbiːɪŋz",
+    "belief": "biˈliːf",
+    "believe": "biˈliːv",
+    "believed": "biˈliːvd",
+    "believing": "biˈliːviŋ",
+    "benefit": "ˈbenifit",
+    "best": "best",
+    "better": "ˈbetə",
+    "between": "biˈtwiːn",
+    "beyond": "biˈjɒnd",
+    "big": "biɡ",
+    "bill": "bil",
+    "billion": "ˈbiljən",
+    "bio": "ˈbaiəu",
+    "bird": "bəːd",
+    "block": "blɒk",
+    "blow": "bləu",
+    "board": "bɒːd",
+    "body": "ˈbɒdi",
+    "book": "buk",
+    "booking": "ˈbukiŋ",
+    "boost": "buːst",
+    "boosting": "ˈbuːstiŋ",
+    "born": "bɒːn",
+    "borrow": "ˈbɒrəu",
+    "borrowing": "ˈbɔrəuiŋ",
+    "both": "bəuθ",
+    "bought": "bɒːt",
+    "brain": "brein",
+    "brained": "breɪnd",
+    "brains": "ˈbreinz",
+    "brand": "brænd",
+    "break": "breik",
+    "breaking": "ˈbreikiŋ",
+    "bring": "briŋ",
+    "britain": "ˈbritən",
+    "british": "ˈbritiʃ",
+    "broader": "brɔːdə",
+    "broke": "brəuk",
+    "broken": "ˈbrəukən",
+    "brought": "brɒːt",
+    "build": "bild",
+    "building": "ˈbildiŋ",
+    "built": "bilt",
+    "business": "ˈbiznis",
+    "businesses": "ˈbɪznəsɪz",
+    "busy": "ˈbizi",
+    "but": "bʌt",
+    "buy": "bai",
+    "buying": "ˈbaiiŋ",
+    "buys": "baiz",
+    "by": "bai",
+    "california": "ˌkæliˈfɒːnjə",
+    "call": "kɒːl",
+    "calling": "ˈkɒːliŋ",
+    "came": "keim",
+    "campaign": "kæmˈpein",
+    "campaigns": "kæmˈpeinz",
+    "campus": "ˈkæmpəs",
+    "can": "kæn",
+    "can't": "kɑːnt",
+    "cannot": "ˈkænɒt",
+    "cap": "kæp",
+    "capable": "ˈkeipəbl",
+    "capacity": "kəˈpæsiti",
+    "car": "kɑː",
+    "carbon": "ˈkɑːbən",
+    "care": "kɛə",
+    "career": "kəˈriə",
+    "caring": "ˈkɛəriŋ",
+    "carlyle": "kɑːˈlail",
+    "carry": "ˈkæri",
+    "carrying": "ˈkæriiŋ",
+    "case": "keis",
+    "catch": "kætʃ",
+    "cause": "kɒːz",
+    "cent": "sent",
+    "center": "ˈsentə",
+    "centered": "ˈsentəd",
+    "centre": "ˈsentə",
+    "centres": "ˈsentəz",
+    "century": "ˈsentʃuri",
+    "certain": "ˈsəːtən",
+    "certainly": "ˈsəːtənli",
+    "chain": "tʃein",
+    "challenge": "ˈtʃælindʒ",
+    "challenges": "ˈtʃælindʒz",
+    "challenging": "ˈtʃælindʒiŋ",
+    "chances": "tʃɑːnsiz",
+    "change": "tʃeindʒ",
+    "changing": "ˈtʃeindʒiŋ",
+    "character": "ˈkærəktə",
+    "charge": "tʃɑːdʒ",
+    "charged": "tʃɑːdʒd",
+    "charging": "ˈtʃɑːdʒiŋ",
+    "cheap": "tʃiːp",
+    "chew": "tʃuː",
+    "chicago": "ʃiˈkɑːɡəu",
+    "chicken": "ˈtʃikin",
+    "chickens": "ˈtʃikinz",
+    "chief": "tʃiːf",
+    "child": "tʃaild",
+    "children": "ˈtʃildrən",
+    "choice": "tʃɒis",
+    "choose": "tʃuːz",
+    "chose": "tʃəuz",
+    "chosen": "ˈtʃouzn",
+    "circumstance": "ˈsəːkəmstəns",
+    "city": "ˈsiti",
+    "claim": "kleim",
+    "class": "klɑːs",
+    "clean": "kliːn",
+    "cleaner": "ˈkliːnə",
+    "cleaning": "ˈkliːniŋ",
+    "clear": "kliə",
+    "clearer": "ˈkliərə",
+    "climate": "ˈklaimit",
+    "climb": "klaim",
+    "close": "kləuz",
+    "closed": "kləuzd",
+    "closer": "ˈkləuzə",
+    "clothes": "kləuðz",
+    "coding": "ˈkəudiŋ",
+    "collective": "kəˈleiktiv",
+    "college": "ˈkɒlidʒ",
+    "colour": "ˈkʌlə",
+    "combat": "ˈkɒmbæt",
+    "come": "kʌm",
+    "comes": "ˈkɔmis",
+    "comfortable": "ˈkʌmfətəbl",
+    "coming": "ˈkʌmiŋ",
+    "commission": "kəˈmiʃən",
+    "commitment": "kəˈmitmənt",
+    "common": "ˈkɒmən",
+    "communication": "kəˌmjuːniˈkeiʃən",
+    "community": "kəˈmjuːniti",
+    "company": "ˈkʌmpəni",
+    "competition": "ˌkɒmpiˈtiʃən",
+    "complete": "kəmˈpliːt",
+    "completely": "kəmˈpliːtli",
+    "completing": "kəmˈpliːtɪŋ",
+    "complex": "kəmˈpleks",
+    "computer": "kəmˈpjuːtə",
+    "concentrated": "ˈkɒnsəntreitid",
+    "concept": "ˈkɒnsept",
+    "concern": "kənˈsəːn",
+    "concerned": "kənˈsəːnd",
+    "conducted": "kənˈdʌktɪd",
+    "confidence": "ˈkɒnfidəns",
+    "confident": "ˈkɒnfidənt",
+    "congress": "ˈkɒŋɡres",
+    "connect": "kəˈnekt",
+    "connected": "kəˈnektid",
+    "connection": "kəˈnekʃən",
+    "conscious": "ˈkɒnʃəs",
+    "consequently": "ˈkɒnsikwəntli",
+    "consider": "kənˈsidŋ",
+    "considerable": "kənˈsidərəbl",
+    "considered": "kənˈsidəd",
+    "considering": "kənˈsidəriŋ",
+    "considers": "kənˈsɪdəz",
+    "construction": "kənˈstrʌkʃən",
+    "consumer": "kənˈsjuːmə",
+    "continue": "kənˈtinjuː",
+    "continued": "kənˈtinjuːd",
+    "contrary": "ˈkɒntrəri",
+    "contrast": "kənˈtræst",
+    "contribute": "kənˈtribjuːt",
+    "control": "kənˈtrəul",
+    "controlled": "kənˈtrəuld",
+    "conversation": "ˌkɒnvəˈseiʃən",
+    "conversations": "ˌkɔnvəˈseiʃənz",
+    "cooperation": "kəuˌɒpəˈreiʃən",
+    "core": "kɒː",
+    "corporate": "ˈkɒːpərit",
+    "cost": "kɒst",
+    "cotton": "ˈkɒtn",
+    "could": "kud",
+    "count": "kaunt",
+    "country": "ˈkʌntri",
+    "course": "kɒːs",
+    "court": "kɒːt",
+    "cover": "ˈkʌvə",
+    "crashes": "kræʃiz",
+    "create": "kriːˈeit",
+    "crisis": "ˈkraisis",
+    "crop": "krɒp",
+    "cross": "krɒs",
+    "cues": "kjuːz",
+    "cultural": "ˈkʌltʃərəl",
+    "culture": "ˈkʌltʃə",
+    "currency": "ˈkʌrənsi",
+    "current": "ˈkʌrənt",
+    "currently": "ˈkʌrəntli",
+    "cut": "kʌt",
+    "cutting": "ˈkʌtiŋ",
+    "daily": "ˈdeili",
+    "dairy": "ˈdɛəri",
+    "damage": "ˈdæmidʒ",
+    "daniel": "ˈdænjəl",
+    "dark": "dɑːk",
+    "data": "ˈdeitə",
+    "date": "deit",
+    "day": "dei",
+    "days": "deiz",
+    "deadline": "ˈdedlain",
+    "deal": "diːl",
+    "debt": "det",
+    "decade": "ˈdekeid",
+    "decades": "ˈdekeidz",
+    "decided": "diˈsaidid",
+    "decision": "diˈsiʒən",
+    "decline": "diˈklain",
+    "declining": "diˈklainiŋ",
+    "deep": "diːp",
+    "deeply": "ˈdiːpli",
+    "define": "diˈfain",
+    "defined": "diˈfaind",
+    "degree": "diˈɡriː",
+    "delays": "diˈleiz",
+    "deliberation": "diˌlibəˈreiʃən",
+    "deliver": "diˈlivə",
+    "demand": "diˈmɑːnd",
+    "demands": "diˈmɑːndz",
+    "democratic": "ˌdeməˈkrætik",
+    "demonstrate": "ˈdemənstreit",
+    "demonstrating": "ˈdemənstreitɪŋ",
+    "department": "diˈpɑːtmənt",
+    "depend": "diˈpend",
+    "derive": "diˈraiv",
+    "design": "diˈzain",
+    "designed": "diˈzaind",
+    "desirable": "diˈzairəbl",
+    "desire": "diˈzaiə",
+    "desperate": "ˈdespərət",
+    "despite": "diˈspait",
+    "determine": "diˈtəːmin",
+    "determined": "diˈtəːmind",
+    "developing": "diˈveləpiŋ",
+    "development": "diˈveləpmənt",
+    "did": "did",
+    "didn't": "ˈdɪdnt",
+    "differ": "ˈdifə",
+    "difference": "ˈdifərəns",
+    "different": "ˈdifərənt",
+    "difficult": "ˈdifikəlt",
+    "digital": "ˈdidʒitəl",
+    "diminish": "diˈminiʃ",
+    "direct": "diˈrekt",
+    "director": "diˈrektə",
+    "disagree": "ˌdisəˈɡriː",
+    "disagreement": "ˌdisəˈɡriːmənt",
+    "discussion": "disˈkʌʃən",
+    "discussions": "dɪsˈkʌʃnz",
+    "distinct": "disˈtiŋkt",
+    "district": "ˈdistrikt",
+    "districts": "ˈdistrikts",
+    "divorce": "diˈvɒːs",
+    "do": "duː",
+    "doesn't": "ˈdʌznt",
+    "dog": "dɒɡ",
+    "doing": "ˈduːiŋ",
+    "dominant": "ˈdɒminənt",
+    "don't": "dəunt",
+    "done": "dʌn",
+    "double": "ˈdʌbl",
+    "down": "daun",
+    "dozen": "ˈdʌzn",
+    "dramatic": "drəˈmætik",
+    "draw": "drɒː",
+    "drawing": "ˈdrɒːiŋ",
+    "drive": "draiv",
+    "driven": "ˈdrivn",
+    "driver": "ˈdraivə",
+    "driving": "ˈdraiviŋ",
+    "drop": "drɒp",
+    "dropped": "drɔpt",
+    "during": "ˈdjuəriŋ",
+    "duty": "ˈdjuːti",
+    "e": "iː",
+    "each": "iːtʃ",
+    "early": "ˈəːli",
+    "earn": "əːn",
+    "earning": "ˈəːniŋ",
+    "easier": "ˈiːziə",
+    "easiest": "ˈiːziist",
+    "easily": "ˈiːzili",
+    "easy": "ˈiːzi",
+    "eating": "ˈiːtiŋ",
+    "economic": "ˌiːkəˈnɒmik",
+    "economics": "ˌiːkəˈnɒmiks",
+    "economies": "iˈkɔnəmiz",
+    "economist": "iːˈkɒnəmist",
+    "economy": "iˈkɒnəmi",
+    "education": "ˌedjuˈkeiʃən",
+    "educational": "ˌedjuˈkeiʃənl",
+    "effect": "iˈfekt",
+    "effective": "iˈfektiv",
+    "efficiency": "iˈfiʃənsi",
+    "efficient": "iˈfiʃənt",
+    "effort": "ˈefət",
+    "egg": "eɡ",
+    "eight": "eit",
+    "either": "ˈiːðə",
+    "election": "iˈlekʃən",
+    "electric": "iˈlektik",
+    "electricity": "ˌilekˈtrisiti",
+    "eliminate": "iˈlimineit",
+    "elite": "eiˈliːt",
+    "elizabeth": "iˈlizəbəθ",
+    "else": "els",
+    "elsewhere": "ˈelshwɛə",
+    "email": "ˈiːˈmeil",
+    "embrace": "imˈbreis",
+    "emissions": "ɪˈmɪʃənz",
+    "emotional": "iˈməuʃənəl",
+    "emphasize": "ˈemfəsaiz",
+    "emphasizes": "ˈemfəsaiziz",
+    "employee": "ˌemplɒiˈiː",
+    "employers": "ɪmpˈlɔɪəz",
+    "employment": "imˈplɒimənt",
+    "empty": "ˈempti",
+    "encourage": "inˈkʌridʒ",
+    "encouraging": "inˈkʌridʒiŋ",
+    "end": "end",
+    "energy": "ˈenədʒi",
+    "england": "ˈiŋɡlənd",
+    "enhance": "inˈhæns",
+    "enhances": "inˈhɑːnsiz",
+    "enhancing": "inˈhɑːnsɪŋ",
+    "enjoy": "inˈdʒɒi",
+    "enormous": "iˈnɒːməs",
+    "enough": "iˈnʌf",
+    "ensure": "inˈʃuə",
+    "enter": "ˈentə",
+    "entertainment": "ˌentəˈteinmənt",
+    "entitled": "inˈtaitld",
+    "environment": "inˈvairənmənt",
+    "environmental": "inˌvaiərənˈmentəl",
+    "era": "ˈiərə",
+    "eric": "ˈerik",
+    "especially": "iˈspeʃəli",
+    "essential": "iˈsenʃəl",
+    "establish": "iˈstæbliʃ",
+    "established": "isˈtæbliʃt",
+    "estimate": "ˈestimeit",
+    "ethics": "ˈeθiks",
+    "ethos": "ˈiːθɔs",
+    "euro": "ˈjuərəu",
+    "europe": "ˈjuərəp",
+    "european": "ˌjuərəˈpiːən",
+    "evaluate": "iˈvæljueit",
+    "even": "ˈiːvən",
+    "evening": "ˈiːvniŋ",
+    "event": "iˈvent",
+    "eventually": "iˈventʃuəli",
+    "ever": "ˈevə",
+    "every": "ˈevri",
+    "everyone": "ˈevriwʌn",
+    "everything": "ˈevriθiŋ",
+    "evidence": "ˈevidəns",
+    "examine": "iɡˈzæmin",
+    "example": "iɡˈzæmpl",
+    "exception": "ikˈsepʃən",
+    "executive": "iɡˈzekjutiv",
+    "exercise": "ˈeksəsaiz",
+    "expect": "iksˈpekt",
+    "expensive": "ikˈspensiv",
+    "experience": "ikˈspiəriəns",
+    "experiences": "iksˈpiəriənsiz",
+    "expert": "ˈekspəːt",
+    "explain": "ikˈsplein",
+    "exposed": "ikˈspəuzd",
+    "exposure": "ikˈspəuʒə",
+    "express": "ikˈspres",
+    "extended": "ikˈstendid",
+    "extra": "ˈekstrə",
+    "extracurricular": "ˌekstrəkəˈrikjulə",
+    "face": "feis",
+    "facilitate": "fəˈsiliteit",
+    "facing": "ˈfeisiŋ",
+    "fact": "fækt",
+    "factor": "ˈfæktə",
+    "failing": "ˈfeiliŋ",
+    "failure": "ˈfeiljə",
+    "fairly": "ˈfɛəli",
+    "fake": "feik",
+    "fall": "fɒːl",
+    "falling": "ˈfɒːliŋ",
+    "family": "ˈfæməli",
+    "far": "fɑː",
+    "farm": "fɑːm",
+    "farming": "ˈfɑːmiŋ",
+    "fast": "fɑːst",
+    "fat": "fæt",
+    "favorite": "ˈfeivərit",
+    "february": "ˈfebruəri",
+    "federal": "ˈfedərəl",
+    "feed": "fiːd",
+    "feel": "fiːl",
+    "feeling": "ˈfiːliŋ",
+    "fell": "fel",
+    "felt": "felt",
+    "female": "ˈfiːmeil",
+    "festival": "ˈfestəvəl",
+    "festivals": "ˈfestəvəlz",
+    "few": "fjuː",
+    "fewer": "ˈfjuːə",
+    "field": "fiːld",
+    "figure": "ˈfiɡə",
+    "file": "fail",
+    "fill": "fil",
+    "filled": "fild",
+    "financial": "faiˈnænʃəl",
+    "find": "faind",
+    "finding": "ˈfaindiŋ",
+    "finds": "faindz",
+    "fire": "ˈfaiə",
+    "firm": "fəːm",
+    "first": "fəːst",
+    "fit": "fit",
+    "five": "faiv",
+    "fix": "fiks",
+    "flatiron": "ˈflætˌaiən",
+    "flexibility": "ˌfleksiˈbiliti",
+    "flight": "flait",
+    "flying": "ˈflaiiŋ",
+    "focus": "ˈfəukəs",
+    "focused": "ˈfəukəst",
+    "follow": "ˈfɒləu",
+    "following": "ˈfɒləuiŋ",
+    "food": "fuːd",
+    "for": "fɒː",
+    "force": "fɒːs",
+    "forced": "fɒːst",
+    "forcing": "ˈfɔːsiŋ",
+    "foreign": "ˈfɒːrin",
+    "forest": "ˈfɒrist",
+    "forests": "ˈfɔrists",
+    "forever": "fəˈrevə",
+    "forging": "ˈfɒːdʒiŋ",
+    "form": "fɒːm",
+    "formation": "fɒːˈmeiʃən",
+    "former": "ˈfɒːmə",
+    "fortune": "ˈfɒːtʃən",
+    "fossil": "ˈfɒsəl",
+    "foster": "ˈfɒstə",
+    "found": "faund",
+    "founder": "ˈfaundə",
+    "four": "fɒː",
+    "france": "frɑːns",
+    "francisco": "frænˈsiskəu",
+    "free": "friː",
+    "frequent": "ˈfriːkwənt",
+    "frequently": "ˈfriːkwəntli",
+    "fresh": "freʃ",
+    "friend": "frend",
+    "friendly": "ˈfrendli",
+    "from": "frɒm",
+    "front": "frʌnt",
+    "fruit": "fruːt",
+    "frustrated": "frʌˈstreitid",
+    "fuel": "ˈfjuəl",
+    "fuels": "fjuəlz",
+    "fulfillment": "fulˈfilmənt",
+    "full": "ful",
+    "fully": "ˈfuli",
+    "fun": "fʌn",
+    "fund": "fʌnd",
+    "fundamental": "ˌfʌndəˈmentəl",
+    "funding": "ˈfʌndiŋ",
+    "further": "ˈfəːðə",
+    "furthermore": "ˈfəːðəˈmɒː",
+    "future": "ˈfjuːtʃə",
+    "g": "dʒiː",
+    "gain": "ɡein",
+    "gains": "ɡeinz",
+    "game": "ɡeim",
+    "gap": "ɡæp",
+    "gave": "ɡeiv",
+    "gender": "ˈdʒendə",
+    "gene": "dʒiːn",
+    "general": "ˈdʒenərəl",
+    "generally": "ˈdʒenərəli",
+    "generate": "ˈdʒenəreit",
+    "generation": "ˌdʒenəˈreiʃən",
+    "germany": "ˈdʒəːməni",
+    "get": "ɡet",
+    "giants": "ˈdʒaiənts",
+    "give": "ɡiv",
+    "given": "ˈɡivən",
+    "giving": "ˈɡiviŋ",
+    "glass": "ɡlɑːs",
+    "glazing": "ˈɡleiziŋ",
+    "global": "ˈɡləubl",
+    "go": "ɡou",
+    "goal": "ɡəul",
+    "goes": "ɡəus",
+    "going": "ˈɡəuiŋ",
+    "golf": "ɡɒlf",
+    "gone": "ɡɒn",
+    "good": "ɡud",
+    "gotten": "ˈɡɒtn",
+    "governance": "ˈɡʌvənəns",
+    "government": "ˈɡʌvənmənt",
+    "gradually": "ˈɡrædʒuəli",
+    "graduating": "ˈɡrædjuitɪŋ",
+    "grant": "ɡrænt",
+    "grass": "ɡræs",
+    "great": "ɡreit",
+    "green": "ɡriːn",
+    "ground": "ɡraund",
+    "group": "ɡruːp",
+    "grow": "ɡrəu",
+    "growing": "ˈɡrəuiŋ",
+    "grown": "ɡrəun",
+    "growth": "ɡrəuθ",
+    "guidance": "ˈɡaidns",
+    "guilt": "ɡilt",
+    "h": "eitʃ",
+    "habit": "ˈhæbit",
+    "habitat": "ˈhæbitæt",
+    "had": "hæd",
+    "half": "hɑːf",
+    "hand": "hænd",
+    "happen": "ˈhæpən",
+    "happens": "ˈhæpənz",
+    "happiness": "ˈhæpinis",
+    "happy": "ˈhæpi",
+    "haps": "hæps",
+    "hard": "hɑːd",
+    "harm": "hɑːm",
+    "has": "hæz",
+    "have": "hæv",
+    "having": "ˈhæviŋ",
+    "he": "hiː",
+    "head": "hed",
+    "health": "ˈhelθ",
+    "healthcare": "ˈhelθkɛə",
+    "healthy": "ˈhelθi",
+    "hear": "hiə",
+    "heard": "həːd",
+    "heart": "hɑːt",
+    "heat": "hiːt",
+    "heating": "ˈhiːtiŋ",
+    "held": "held",
+    "help": "help",
+    "helping": "ˈhelpiŋ",
+    "hence": "hens",
+    "her": "həː",
+    "here": "hiə",
+    "high": "hai",
+    "higher": "ˈhaiə",
+    "highest": "ˈhaiist",
+    "highlight": "ˈhailait",
+    "highly": "ˈhaili",
+    "him": "him",
+    "hire": "haiə",
+    "hiring": "ˈhaiəriŋ",
+    "his": "hiz",
+    "historical": "hiˈstɒrikəl",
+    "historically": "hisˈtɔrikəli",
+    "history": "ˈhistəri",
+    "hit": "hit",
+    "hold": "həuld",
+    "home": "həum",
+    "homework": "ˈhəumwəːk",
+    "hospital": "ˈhɒspitəl",
+    "hospitals": "ˈhɒspɪtlz",
+    "hour": "auə",
+    "house": "haus",
+    "household": "ˈhaushəuld",
+    "houses": "ˈhauziz",
+    "housing": "ˈhausiŋ",
+    "how": "hau",
+    "however": "hauˈevə",
+    "huge": "hjuːdʒ",
+    "human": "ˈhjuːmən",
+    "hurt": "həːt",
+    "i": "ai",
+    "i'd": "aɪˈd",
+    "i'm": "aɪm",
+    "idea": "aiˈdiə",
+    "ideal": "aiˈdiəl",
+    "identify": "aiˈdentifai",
+    "if": "if",
+    "ignore": "iɡˈnɒː",
+    "image": "ˈimidʒ",
+    "imagination": "iˌmædʒiˈneiʃən",
+    "imagine": "iˈmædʒin",
+    "immediately": "iˈmiːdiətli",
+    "immigration": "ˌimiˈɡreiʃən",
+    "impact": "ˈimpækt",
+    "implement": "ˈimplimənt",
+    "implies": "imˈplaiz",
+    "imply": "imˈplai",
+    "important": "imˈpɒːtənt",
+    "impress": "imˈpres",
+    "improve": "imˈpruːv",
+    "improvement": "imˈpruːvmənt",
+    "improvements": "ɪmpˈruːvmənts",
+    "improving": "imˈpruːviŋ",
+    "in": "in",
+    "incentives": "ɪnˈsentɪvz",
+    "inclined": "inˈklaind",
+    "include": "inˈkluːd",
+    "included": "inˈkluːdid",
+    "income": "ˈinkʌm",
+    "increase": "inˈkriːs",
+    "increased": "inˈkriːst",
+    "increases": "inˈkriːsiz",
+    "increasing": "inˈkriːsiŋ",
+    "increasingly": "inˈkriːsiŋli",
+    "indeed": "inˈdiːd",
+    "independent": "ˌindiˈpendənt",
+    "indicate": "ˈindikeit",
+    "individual": "ˌindiˈvidʒuəl",
+    "industry": "ˈindəstri",
+    "inequality": "ˌiniˈkwɒliti",
+    "inevitable": "inˈevitəbl",
+    "inevitably": "inˈevitəbli",
+    "influence": "ˈinfluəns",
+    "information": "ˌinfəˈmeiʃən",
+    "infrastructure": "ˈinfrəstrʌktʃə",
+    "initially": "iˈniʃəli",
+    "initiative": "iˈniʃiətiv",
+    "innovation": "ˌinəuˈveiʃən",
+    "innovations": "ɪnəˈveɪʃnz",
+    "innovative": "ˈinəjveitiv",
+    "instance": "ˈinstəns",
+    "instead": "inˈsted",
+    "institute": "ˈinstitjuːt",
+    "institution": "ˌinstiˈtjuːʃən",
+    "insurance": "inˈʃurəns",
+    "interact": "ˌintərˈækt",
+    "interest": "ˈintrist",
+    "interested": "ˈintristid",
+    "interests": "ˈintrists",
+    "internet": "ˈintənet",
+    "intervention": "ˌintəˈvenʃən",
+    "into": "ˈintuː",
+    "introduce": "ˌintrəˈdjuːs",
+    "introduced": "ɪntrədˈjuːst",
+    "intuition": "ˌintjuːˈiʃən",
+    "invest": "inˈvest",
+    "involuntary": "inˈvɒləntəri",
+    "involve": "inˈvɒlv",
+    "involved": "inˈvɔlvd",
+    "is": "iz",
+    "isn't": "ˈiznt",
+    "isolated": "ˈaisəleitid",
+    "issue": "ˈisju",
+    "it": "it",
+    "it's": "its",
+    "its": "its",
+    "job": "dʒɒb",
+    "jobs": "dʒɔbs",
+    "john": "dʒɔn",
+    "judge": "dʒʌdʒ",
+    "june": "dʒuːn",
+    "jurors": "dˈʒʊərəz",
+    "jury": "ˈdʒuəri",
+    "just": "dʒʌst",
+    "keep": "kiːp",
+    "keeping": "ˈkiːpiŋ",
+    "kept": "kept",
+    "key": "kiː",
+    "kind": "kaind",
+    "know": "nəu",
+    "knowing": "ˈnəuiŋ",
+    "knowledge": "ˈnɒlidʒ",
+    "known": "nəun",
+    "kroo": "kruː",
+    "l": "el",
+    "labor": "ˈleibə",
+    "laborers": "ˈlæbɔːərz",
+    "labour": "ˈleibə",
+    "lack": "læk",
+    "laid": "leid",
+    "land": "lænd",
+    "landowners": "ˈlændˌəʊnəz",
+    "landscape": "ˈlændskeip",
+    "landscapes": "ˈlændskeips",
+    "language": "ˈlæŋɡwidʒ",
+    "large": "lɑːdʒ",
+    "largely": "ˈlɑːdʒli",
+    "last": "lɑːst",
+    "lasting": "ˈlɑːstiŋ",
+    "late": "leit",
+    "later": "ˈleitə",
+    "latest": "ˈleitist",
+    "launched": "lɔːntʃt",
+    "law": "lɒː",
+    "lawns": "ˈlɔːnz",
+    "lay": "lei",
+    "leader": "ˈliːdə",
+    "leading": "ˈliːdiŋ",
+    "learn": "ləːn",
+    "learned": "ˈləːnid",
+    "learning": "ˈləːniŋ",
+    "least": "liːst",
+    "leave": "liːv",
+    "leaving": "ˈliːviŋ",
+    "led": "led",
+    "left": "left",
+    "legal": "ˈliːɡəl",
+    "legislation": "ˌledʒisˈleiʃən",
+    "less": "les",
+    "let": "let",
+    "level": "ˈlevl",
+    "library": "ˈlaibrəri",
+    "life": "laif",
+    "like": "laik",
+    "likely": "ˈlaikli",
+    "limited": "ˈlimitid",
+    "line": "lain",
+    "link": "liŋk",
+    "list": "list",
+    "listen": "ˈlisn",
+    "lists": "lists",
+    "little": "ˈlitl",
+    "lives": "laivz",
+    "living": "ˈliviŋ",
+    "local": "ˈləukəl",
+    "london": "ˈlʌndən",
+    "long": "lɒŋ",
+    "look": "luk",
+    "looked": "lʊkt",
+    "looking": "ˈlukiŋ",
+    "los": "lɔːs",
+    "losing": "ˈluːziŋ",
+    "lost": "lɒst",
+    "lot": "lɒt",
+    "lots": "lɔts",
+    "low": "ləu",
+    "lower": "ˈləuə",
+    "lowest": "ˈləuist",
+    "m": "em",
+    "machine": "məˈʃiːn",
+    "made": "meid",
+    "main": "mein",
+    "maintain": "meinˈtein",
+    "major": "ˈmeidʒə",
+    "majorities": "məˈdʒɔritiz",
+    "majority": "məˈdʒɒriti",
+    "make": "meik",
+    "making": "ˈmeikiŋ",
+    "male": "meil",
+    "man": "mæn",
+    "manage": "ˈmænidʒ",
+    "management": "ˈmænidʒmənt",
+    "manager": "ˈmænidʒə",
+    "managing": "ˈmænidʒiŋ",
+    "manufacturing": "ˌmænjuˈfæktʃəriŋ",
+    "many": "ˈmeni",
+    "map": "mæp",
+    "march": "mɑːtʃ",
+    "market": "ˈmɑːkit",
+    "marketing": "ˈmɑːkitiŋ",
+    "marriage": "ˈmæridʒ",
+    "married": "ˈmærid",
+    "massive": "ˈmæsiv",
+    "matter": "ˈmætə",
+    "may": "mei",
+    "maybe": "ˈmeibiː",
+    "me": "miː",
+    "meal": "miːl",
+    "mean": "miːn",
+    "meaning": "ˈmiːniŋ",
+    "meaningful": "ˈmiːniŋful",
+    "means": "miːnz",
+    "meant": "ment",
+    "meanwhile": "ˈmiːnhwail",
+    "measure": "ˈmeʒə",
+    "measured": "ˈmeʒəd",
+    "meat": "miːt",
+    "medical": "ˈmedikl",
+    "medicine": "ˈmedisin",
+    "meet": "miːt",
+    "meeting": "ˈmiːtiŋ",
+    "memory": "ˈmeməri",
+    "men": "men",
+    "merely": "ˈmiəli",
+    "message": "ˈmesidʒ",
+    "method": "ˈmeθəd",
+    "mid": "mid",
+    "middle": "ˈmidl",
+    "might": "mait",
+    "million": "ˈmiljən",
+    "mind": "maind",
+    "minimal": "ˈminiml",
+    "ministers": "ˈministəz",
+    "mixed": "mikst",
+    "mobile": "ˈməubil",
+    "model": "ˈmɒdəl",
+    "modern": "ˈmɒdən",
+    "moment": "ˈməumənt",
+    "momentum": "məuˈmentəm",
+    "money": "ˈmʌni",
+    "moral": "ˈmɒrəl",
+    "more": "mɒː",
+    "moreover": "mɒːˈəuvə",
+    "morning": "ˈmɒːniŋ",
+    "most": "məust",
+    "mother": "ˈmʌðə",
+    "move": "muːv",
+    "moves": "muːvz",
+    "moving": "ˈmuːviŋ",
+    "ms": "miz",
+    "much": "mʌtʃ",
+    "multiple": "ˈmʌltipl",
+    "must": "mʌst",
+    "my": "mai",
+    "myriad": "ˈmiriəd",
+    "narrow": "ˈnærəu",
+    "national": "ˈnæʃənəl",
+    "native": "ˈneitiv",
+    "natural": "ˈnætʃərəl",
+    "nature": "ˈneitʃə",
+    "navigate": "ˈnæviɡeit",
+    "near": "niə",
+    "nearly": "ˈniəli",
+    "necessary": "ˈnesisəri",
+    "need": "niːd",
+    "needs": "niːdz",
+    "negative": "ˈneɡətiv",
+    "neighborhood": "ˈneibəhud",
+    "neighborhoods": "ˈneɪbɔːhʊdz",
+    "net": "net",
+    "network": "ˈnetwəːk",
+    "never": "ˈnevə",
+    "nevertheless": "ˌnevəðəˈles",
+    "new": "njuː",
+    "news": "njuːz",
+    "next": "ˈnekst",
+    "no": "nəu",
+    "not": "nɒt",
+    "nothing": "ˈnʌθiŋ",
+    "now": "nau",
+    "number": "ˈnʌmbə",
+    "numbers": "ˈnʌmbəz",
+    "obesity": "əuˈbiːsiti",
+    "obtain": "əbˈtein",
+    "obvious": "ˈɒbviəs",
+    "occupy": "ˈɒkjupai",
+    "occupying": "ˈɔkjupaiŋ",
+    "of": "ɒv",
+    "off": "ɒf",
+    "offer": "ˈɒfə",
+    "offering": "ˈɒfəriŋ",
+    "office": "ˈɒfis",
+    "officials": "əˈfɪʃls",
+    "often": "ˈɒːfn",
+    "old": "əuld",
+    "older": "ˈəuldə",
+    "on": "ɒn",
+    "once": "wʌns",
+    "one": "wʌn",
+    "only": "ˈəunli",
+    "open": "ˈəupən",
+    "opening": "ˈəupəniŋ",
+    "opinion": "əˈpinjən",
+    "opportunities": "ˌɒpəˈtjuːnɪtɪs",
+    "opportunity": "ˌɒpəˈtjuːniti",
+    "opposition": "ˌɒpəˈziʃən",
+    "or": "ɒː",
+    "order": "ˈɒːdə",
+    "other": "ˈʌðə",
+    "otherwise": "ˈʌðəwaiz",
+    "our": "ˈauə",
+    "ourselves": "ˌauəˈselvz",
+    "out": "aut",
+    "outside": "ˈautˈsaid",
+    "over": "ˈəuvə",
+    "overall": "ˈəuvərɒːl",
+    "own": "əun",
+    "pace": "peis",
+    "paid": "peid",
+    "park": "pɑːk",
+    "part": "pɑːt",
+    "participants": "pɑːˈtɪsɪpənts",
+    "particular": "pəˈtikjulə",
+    "particularly": "pəˈtikjjləli",
+    "parts": "pɑːts",
+    "party": "ˈpɑːti",
+    "passing": "ˈpæsiŋ",
+    "passion": "ˈpæʃən",
+    "past": "pɑːst",
+    "pay": "pei",
+    "paying": "ˈpeiiŋ",
+    "people": "ˈpiːpl",
+    "per": "pəː",
+    "perceive": "pəˈsiːv",
+    "perceived": "pəˈsiːvd",
+    "percent": "pəˈsent",
+    "perform": "pəˈfɒːm",
+    "perhaps": "pəˈhæps",
+    "period": "ˈpiəriəd",
+    "permanent": "ˈpəːmənənt",
+    "permit": "pəˈmit",
+    "persist": "pəˈsist",
+    "person": "ˈpəːsn",
+    "personal": "ˈpəːsnl",
+    "personally": "ˈpəːsənli",
+    "phenomenon": "fiˈnɒminən",
+    "phone": "fəun",
+    "physical": "ˈfizikl",
+    "pink": "piŋk",
+    "place": "pleis",
+    "placing": "ˈpleisiŋ",
+    "plan": "plæn",
+    "planned": "plænd",
+    "planting": "ˈplæntiŋ",
+    "plastic": "ˈplæstik",
+    "play": "plei",
+    "point": "pɒint",
+    "pointed": "ˈpɒintid",
+    "policy": "ˈpɒlisi",
+    "political": "pəˈlitikl",
+    "popular": "ˈpɒpjulə",
+    "population": "ˌpɒpjuˈleiʃən",
+    "populations": "pɒpjʊˈleɪʃnz",
+    "positive": "ˈpɒzitiv",
+    "possess": "pəˈzes",
+    "possible": "ˈpɒsəbl",
+    "potential": "pəˈtenʃəl",
+    "power": "ˈpauə",
+    "powerful": "ˈpauəful",
+    "practical": "ˈpræktikl",
+    "practices": "ˈpræktisiz",
+    "prairie": "ˈprɛəri",
+    "predict": "priˈdikt",
+    "predicted": "priˈdiktid",
+    "president": "ˈprezidənt",
+    "pressure": "ˈpreʃə",
+    "pretty": "ˈpriti",
+    "prevalent": "ˈprevələnt",
+    "prevent": "priˈvent",
+    "preventing": "priˈventɪŋ",
+    "previous": "ˈpriːviəs",
+    "previously": "ˈpriːvjuːsli",
+    "price": "prais",
+    "primarily": "ˈpraimərili",
+    "primary": "ˈpraiməri",
+    "principle": "ˈprinsipl",
+    "privacy": "ˈpraivəsi",
+    "private": "ˈpraivit",
+    "probably": "ˈprɒbəbli",
+    "problem": "ˈprɒbləm",
+    "process": "ˈprɒses",
+    "processing": "prəuˈsesiŋ",
+    "produce": "prəˈdjuːs",
+    "produced": "prəuˈdjuːst",
+    "producing": "prəˈdjuːsiŋ",
+    "product": "ˈprɒdʌkt",
+    "production": "prəˈdʌkʃən",
+    "productivity": "ˌprəudʌkˈtiviti",
+    "professional": "prəˈfeʃənl",
+    "professor": "prəˈfesə",
+    "professors": "prəˈfesəz",
+    "profit": "ˈprɒfit",
+    "program": "ˈprəuɡræm",
+    "programming": "ˈprəuɡræmiŋ",
+    "progress": "ˈprəuɡres",
+    "project": "ˈprɒdʒekt",
+    "prominent": "ˈprɒminənt",
+    "promote": "prəuˈməut",
+    "propose": "prəˈpəuz",
+    "prosocial": "prəjˈsəjʃəl",
+    "protect": "prəˈtekt",
+    "provide": "prəˈvaid",
+    "provided": "prəˈvaidid",
+    "psychological": "ˌsaikəˈlɒdʒikəl",
+    "psychologist": "saiˈkɒlədʒist",
+    "psychologists": "saɪˈkɔlədʒɪsts",
+    "psychology": "saiˈkɒlədʒi",
+    "public": "ˈpʌblik",
+    "purpose": "ˈpəːpəs",
+    "pursue": "pəˈsjuː",
+    "put": "put",
+    "putting": "ˈputiŋ",
+    "quality": "ˈkwɒləti",
+    "quarter": "ˈkwɒːtə",
+    "question": "ˈkwestʃən",
+    "quick": "kwik",
+    "quickly": "ˈkwikli",
+    "quite": "kwait",
+    "quotas": "kˈwəʊtəz",
+    "race": "reis",
+    "range": "ˈreindʒ",
+    "ranging": "ˈreindʒiŋ",
+    "rapidly": "ˈræpidli",
+    "rat": "ræt",
+    "rate": "reit",
+    "rated": "ˈreitid",
+    "rather": "ˈræðə",
+    "rats": "ræts",
+    "read": "riːd",
+    "reading": "ˈriːdiŋ",
+    "real": "ˈriəl",
+    "really": "ˈriəli",
+    "reason": "ˈriːzn",
+    "rebellious": "riˈbeljəs",
+    "receive": "riˈsiːv",
+    "recent": "ˈriːsnt",
+    "recently": "ˈriːsntli",
+    "recession": "riˈseʃən",
+    "recognize": "ˈrekəɡnaiz",
+    "recommend": "ˌrekəˈmend",
+    "recommends": "ˌrekəˈmendz",
+    "record": "riˈkɒːd",
+    "red": "red",
+    "rede": "riːd",
+    "reduce": "riˈdjuːs",
+    "reducing": "riˈdjuːsiŋ",
+    "reflect": "riˈflekt",
+    "regard": "riˈɡɑːd",
+    "regenerative": "riˈdʒenəreitiv",
+    "regular": "ˈreɡjulə",
+    "regulation": "ˌreɡjuˈleiʃən",
+    "reject": "riˈdʒekt",
+    "related": "riˈleitid",
+    "reliance": "riˈlaiəns",
+    "rely": "riˈlai",
+    "relying": "riˈlaiŋ",
+    "remain": "riˈmein",
+    "remains": "riˈmeins",
+    "remember": "riˈmembə",
+    "replace": "riˈpleis",
+    "report": "riˈpɒːt",
+    "reported": "riˈpɔːtid",
+    "represent": "ˌrepriˈzent",
+    "represented": "ˌrepriˈzentid",
+    "require": "riˈkwaiə",
+    "requiring": "riˈkwaiərɪŋ",
+    "research": "riˈsəːtʃ",
+    "researchers": "ˈrɪsɜːtʃəz",
+    "respond": "riˈspɒnd",
+    "responded": "riˈspɔndid",
+    "response": "riˈspɒns",
+    "responsibility": "riˌspɒnsəˈbiliti",
+    "responsible": "riˈspɒnsəbl",
+    "rest": "rest",
+    "result": "riˈzʌlt",
+    "retirement": "riˈtaiəmənt",
+    "return": "riˈtəːn",
+    "returned": "riˈtəːnd",
+    "reveal": "riˈviːl",
+    "revealing": "riˈviːliŋ",
+    "revenues": "ˈrevənjuːz",
+    "review": "riˈvjuː",
+    "revolution": "ˌrevəˈluːʃən",
+    "reward": "riˈwɒːd",
+    "right": "rait",
+    "rising": "ˈraiziŋ",
+    "risk": "risk",
+    "robot": "ˈrəubət",
+    "role": "rəul",
+    "room": "ruːm",
+    "roughly": "ˈrʌfli",
+    "rule": "ruːl",
+    "ruling": "ˈruːliŋ",
+    "run": "rʌn",
+    "s": "es",
+    "safety": "ˈseifti",
+    "said": "sed",
+    "sale": "seil",
+    "same": "seim",
+    "san": "sɑːn",
+    "satisfy": "ˈsætisfai",
+    "satisfying": "ˈsætisfaiiŋ",
+    "savings": "ˈseiviŋz",
+    "saw": "sɒː",
+    "say": "sei",
+    "saying": "ˈseiiŋ",
+    "says": "sez",
+    "scale": "skeil",
+    "school": "skuːl",
+    "science": "ˈsaiəns",
+    "scientists": "ˈsaɪəntɪsts",
+    "second": "ˈsekənd",
+    "secure": "siˈkjuə",
+    "security": "siˈkjuriti",
+    "see": "siː",
+    "seeing": "ˈsiːiŋ",
+    "seem": "siːm",
+    "seems": "siːmz",
+    "seen": "siːn",
+    "selection": "siˈlekʃən",
+    "self": "self",
+    "sell": "sel",
+    "selling": "ˈseliŋ",
+    "senior": "ˈsiːnjə",
+    "sense": "sens",
+    "sensitive": "ˈsensitiv",
+    "serious": "ˈsiəriəs",
+    "serve": "səːv",
+    "service": "ˈsəːvis",
+    "serving": "ˈsəːviŋ",
+    "set": "set",
+    "setting": "ˈsetiŋ",
+    "several": "ˈsevərəl",
+    "shade": "ʃeid",
+    "share": "ʃɛə",
+    "shared": "ʃɛəd",
+    "sharing": "ˈʃeəriŋ",
+    "she": "ʃiː",
+    "shift": "ʃift",
+    "short": "ʃɒːt",
+    "shortages": "ˈʃɔːtɪdʒɪz",
+    "should": "ʃud",
+    "show": "ʃəu",
+    "showing": "ˈʃəuiŋ",
+    "shown": "ʃəun",
+    "side": "said",
+    "sides": "saidz",
+    "sign": "sain",
+    "signals": "ˈsiɡnəlz",
+    "significant": "siɡˈnifikənt",
+    "similar": "ˈsimilə",
+    "simple": "ˈsimpl",
+    "simply": "ˈsimpli",
+    "since": "sins",
+    "single": "ˈsiŋɡl",
+    "situation": "ˌsitjuˈeiʃən",
+    "small": "smɒːl",
+    "snap": "snæp",
+    "so": "səu",
+    "social": "ˈsəuʃəl",
+    "society": "səˈsaiəti",
+    "solar": "ˈsəulə",
+    "sold": "səuld",
+    "solution": "səˈluːʃən",
+    "solve": "sɒlv",
+    "some": "sʌm",
+    "someone": "ˈsʌmwʌn",
+    "something": "ˈsʌmθiŋ",
+    "sometimes": "ˈsʌmtaimz",
+    "soon": "suːn",
+    "source": "sɒːs",
+    "sparrow": "ˈspærəu",
+    "speak": "spiːk",
+    "speaking": "ˈspiːkiŋ",
+    "special": "ˈspeʃəl",
+    "specifically": "spiˈsifikli",
+    "speed": "spiːd",
+    "spend": "spend",
+    "spending": "ˈspendiŋ",
+    "spent": "spent",
+    "sport": "spɒːt",
+    "sports": "spɔːts",
+    "spread": "spred",
+    "stage": "steidʒ",
+    "stand": "stænd",
+    "standard": "ˈstændəd",
+    "start": "stɑːt",
+    "started": "sˈtɑːtɪd",
+    "starting": "ˈstɑːtiŋ",
+    "state": "steit",
+    "stay": "stei",
+    "staying": "ˈsteiiŋ",
+    "step": "step",
+    "stick": "stik",
+    "still": "stil",
+    "stock": "stɒk",
+    "stood": "stud",
+    "stop": "stɒp",
+    "stopped": "stɔpt",
+    "strategies": "ˈstrætidʒiz",
+    "strategy": "ˈstrætidʒi",
+    "street": "striːt",
+    "streets": "striːts",
+    "stress": "stres",
+    "strong": "strɒŋ",
+    "struggle": "ˈstrʌɡl",
+    "struggles": "ˈstrʌɡlz",
+    "struggling": "ˈstrʌɡliŋ",
+    "stuck": "stʌk",
+    "student": "ˈstjuːdnt",
+    "studied": "ˈstʌdid",
+    "study": "ˈstʌdi",
+    "style": "stail",
+    "subtle": "ˈsʌtl",
+    "success": "səkˈses",
+    "such": "sʌtʃ",
+    "suffer": "ˈsʌfə",
+    "sufficient": "səˈfiʃənt",
+    "suggest": "səɡˈdʒest",
+    "summer": "ˈsʌmə",
+    "supply": "səˈplai",
+    "support": "səˈpɒːt",
+    "supreme": "sjuˈpriːm",
+    "sure": "ʃuə",
+    "surprising": "səˈpraiziŋ",
+    "survey": "səˈvei",
+    "surveyed": "ˈsɜrˌveɪd",
+    "sustain": "səˈstein",
+    "sustainable": "səˈsteinəbl",
+    "switch": "switʃ",
+    "switching": "ˈswitʃiŋ",
+    "sympathy": "ˈsimpəθi",
+    "system": "ˈsistəm",
+    "take": "teik",
+    "taking": "ˈteikiŋ",
+    "talent": "ˈtælənt",
+    "talk": "tɒːk",
+    "talked": "tɔːkt",
+    "talking": "ˈtɒːkiŋ",
+    "task": "tɑːsk",
+    "tax": "tæks",
+    "taxes": "tæksiːz",
+    "team": "tiːm",
+    "tech": "tek",
+    "technology": "tekˈnɒlədʒi",
+    "tell": "tel",
+    "temporarily": "ˈtempərərəli",
+    "temporary": "ˈtempərəri",
+    "tend": "tend",
+    "term": "təːm",
+    "than": "ðæn",
+    "that": "ðæt",
+    "that's": "ðæts",
+    "the": "ðə",
+    "their": "ðɛə",
+    "them": "ðem",
+    "themselves": "ðəmˈselvz",
+    "then": "ðen",
+    "there": "ðɛə",
+    "therefore": "ˈðɛəfɒː",
+    "these": "ðiːz",
+    "they": "ðei",
+    "thin": "θin",
+    "thing": "θiŋ",
+    "think": "θiŋk",
+    "thinking": "ˈθiŋkiŋ",
+    "thinks": "θiŋks",
+    "third": "θəːd",
+    "this": "θis",
+    "thomas": "ˈtɒməs",
+    "those": "ðəuz",
+    "though": "ðəu",
+    "thought": "θɒːt",
+    "threatened": "ˈθretənd",
+    "three": "θriː",
+    "through": "θruː",
+    "thus": "ðʌs",
+    "timber": "ˈtimbə",
+    "time": "taim",
+    "times": "taimz",
+    "tip": "tip",
+    "tipping": "ˈtipiŋ",
+    "to": "tuː",
+    "today": "təˈdei",
+    "together": "təˈɡeðə",
+    "told": "təuld",
+    "too": "tuː",
+    "took": "tuk",
+    "top": "tɒp",
+    "total": "ˈtəutl",
+    "tough": "tʌf",
+    "toward": "təˈwɒːd",
+    "trade": "treid",
+    "trading": "ˈtreidiŋ",
+    "tradition": "trəˈdiʃən",
+    "train": "trein",
+    "transform": "trænsˈfɒːm",
+    "treat": "triːt",
+    "treating": "ˈtriːtiŋ",
+    "trend": "trend",
+    "true": "truː",
+    "truly": "ˈtruːli",
+    "try": "trai",
+    "trying": "ˈtraiiŋ",
+    "turn": "təːn",
+    "two": "tuː",
+    "typical": "ˈtipikl",
+    "u": "juː",
+    "under": "ˈʌndə",
+    "understand": "ˌʌndəˈstænd",
+    "understanding": "ˌʌndəˈstændiŋ",
+    "undertake": "ˌʌndəˈteik",
+    "unemployment": "ˌʌnimˈplɒimənt",
+    "unhealthy": "ˌʌnˈhelθi",
+    "unique": "juːˈniːk",
+    "united": "juːˈnaitid",
+    "university": "ˌjuːniˈvəːsiti",
+    "unlikely": "ˌʌnˈlaikli",
+    "until": "ənˈtil",
+    "up": "ʌp",
+    "urban": "ˈəːbən",
+    "urgent": "ˈəːdʒənt",
+    "us": "ʌs",
+    "use": "juːs",
+    "used": "ˈjuːst",
+    "user": "ˈjuːzə",
+    "usually": "ˈjuːʒuəli",
+    "utah": "ˈjuːtɑː",
+    "utilize": "ˈjuːtilaiz",
+    "v": "viː",
+    "valuable": "ˈvæljuəbl",
+    "value": "ˈvæljuː",
+    "various": "ˈvɛəriəs",
+    "vast": "vɑːst",
+    "very": "ˈveri",
+    "video": "ˈvidiəu",
+    "view": "vjuː",
+    "viewed": "vjuːd",
+    "virginia": "vəˈdʒinjə",
+    "visa": "ˈviːzə",
+    "visas": "ˈviːzəz",
+    "vision": "ˈviʒən",
+    "voluntary": "ˈvɒləntəri",
+    "wage": "weidʒ",
+    "want": "wɒnt",
+    "wanting": "ˈwɒntiŋ",
+    "war": "wɒː",
+    "warnings": "ˈwɔːnɪŋz",
+    "was": "wɒz",
+    "water": "ˈwɒːtə",
+    "wave": "weiv",
+    "way": "wei",
+    "ways": "weiz",
+    "we": "wiː",
+    "wealth": "welθ",
+    "week": "wiːk",
+    "weeks": "wiːks",
+    "well": "wel",
+    "went": "went",
+    "were": "wəː",
+    "western": "ˈwestən",
+    "what": "hwɒt",
+    "whatever": "hwɒtˈevə",
+    "when": "hwen",
+    "where": "hwɛə",
+    "whereas": "hwɛərˈæz",
+    "whether": "ˈhweðə",
+    "which": "hwitʃ",
+    "while": "hwail",
+    "white": "hwait",
+    "who": "huː",
+    "whole": "həul",
+    "whose": "huːz",
+    "why": "hwai",
+    "wildlife": "ˈwaildlaif",
+    "will": "wil",
+    "willing": "ˈwiliŋ",
+    "win": "win",
+    "wind": "wind",
+    "wired": "ˈwaiəd",
+    "with": "wið",
+    "within": "wiˈðin",
+    "without": "wiˈðaut",
+    "women": "ˈwimin",
+    "won't": "wəʊnt",
+    "wood": "wud",
+    "work": "wəːk",
+    "worked": "wəːkt",
+    "working": "ˈwəːkiŋ",
+    "world": "wəːld",
+    "worse": "wəːs",
+    "would": "wud",
+    "write": "rait",
+    "writes": "raits",
+    "writing": "ˈraitiŋ",
+    "wrong": "rɒŋ",
+    "wrote": "rəut",
+    "year": "jiə",
+    "yes": "jes",
+    "yet": "jet",
+    "you": "juː",
+    "young": "jʌŋ",
+    "younger": "ˈjʌŋɡə",
+    "your": "juə",
+    "yourself": "juəˈself",
+    "zone": "zəun"
   }
 };
 var PASSAGE_CACHE_LIMIT = 150;
 var passageDefinitionsCache = null;
 var activePassagePop = null;
+var passageSentenceSegmenter = typeof Intl!=='undefined' && typeof Intl.Segmenter==='function'
+  ? new Intl.Segmenter('en', { granularity:'sentence' }) : null;
 
 function normalizePassageWord(word){
   return typeof word==='string' ? word.trim().toLowerCase().replace(/’/g,"'") : '';
@@ -4017,6 +5590,66 @@ function passageDefinitionText(value, word){
   var text = value.trim();
   if(normalizePassageWord(text)===word || /^[(（]?待补充[)）]?$/.test(text)) return '';
   return text;
+}
+function passageStudyNote(word){
+  if(/^energi[sz]ed?$/.test(word)){
+    var uk = word.includes('s'), inflected = word.endsWith('d');
+    return {
+      text:inflected ? '精力充沛的；使充满活力；为……供能' : '使精力充沛，使充满活力；为……供能',
+      ipa:'ˈen.'+(uk ? 'ə' : 'ɚ')+'.dʒaɪz'+(inflected ? 'd' : ''),
+      accent:uk ? 'en-GB' : 'en-US',
+      form:inflected ? (uk ? 'energise' : 'energize') : '',
+      variant:(uk ? 'energize' : 'energise')+(inflected ? 'd' : ''),
+      example:[inflected ? 'I feel '+word+' after a brisk walk.' : 'A short walk can '+word+' you before class.',
+        inflected ? '快走一会儿后，我感到精力充沛。' : '上课前走一小会儿能让你精神振奋。'],
+      phrases:inflected ? [['feel '+word,'感到精力充沛']] : [[word+' a team','给团队注入活力']]
+    };
+  }
+  if(word==='subsidize' || word==='subsidise'){
+    return {
+      text:'vt. 资助，补助；给……发放补贴',
+      ipa:'ˈsʌb.sɪ.daɪz',
+      accent:word==='subsidise' ? 'en-GB' : 'en-US',
+      variant:word==='subsidise' ? 'subsidize' : 'subsidise',
+      example:['The city will '+word+' bus fares for students.','市政府将为学生提供公交车费补贴。'],
+      phrases:[[word+' education','资助教育'],[word+' housing','补贴住房']]
+    };
+  }
+  return null;
+}
+function passageMeaning(result){
+  if(!result) return '';
+  if(!result.provider) return result.text;
+  var parts = [], depth = 0, start = 0;
+  for(var i=0;i<result.text.length;i++){
+    var char = result.text[i];
+    if(/[（(]/.test(char)) depth++;
+    else if(depth && /[）)]/.test(char)) depth--;
+    else if(!depth && /[；;\r\n]/.test(char)){
+      parts.push(result.text.slice(start,i));
+      start = i+1;
+    }
+  }
+  parts.push(result.text.slice(start));
+  var formNote = /^(?:英式拼写\s*|美式拼写\s*)?[a-z][a-z'’\s-]*\s*的\s*(?:过去式|过去分词|现在分词|第三人称单数|复数|比较级|最高级)(?:形式)?(?:\s*(?:和|及|、)\s*(?:过去式|过去分词|现在分词))?(?:\s*[（(][^）)]*[）)])*\s*(?:[:：]\s*|[。.]?$)/i;
+  var label = '';
+  return parts.map(function(part){
+    var text = part.trim();
+    var pos = text.match(/^(?:n|v|vt|vi|a|adj|adv|prep|pron|conj|int|interj|aux|num|det|art|abbr)\.\s*/i);
+    if(pos){ label = pos[0].trim()+' '; text = text.slice(pos[0].length); }
+    text = text.replace(/^[（(](?=[^）)]*(?:英式拼写|美式拼写))[^）)]*[）)]\s*/, '');
+    text = text.replace(formNote,'');
+    if(/(?:\.{3}|…+)\s*$/.test(text)){
+      var unfinishedNote = text.match(/[（(][^）)]*$/);
+      if(!unfinishedNote) return '';
+      text = text.slice(0,unfinishedNote.index).replace(/[,，、\s]+$/,'');
+      if(!/[\u3400-\u9fff][\s\S]*[\u3400-\u9fff]/.test(text)) return '';
+    }
+    if(!/[\u3400-\u9fff]/.test(text)) return '';
+    var meaning = label+text;
+    label = '';
+    return meaning;
+  }).filter(Boolean).join('；');
 }
 function passageVocabEntry(word){
   var matches = (cache.words||[]).filter(function(item){ return item && normalizePassageWord(item.单词)===word; });
@@ -4060,23 +5693,34 @@ function passageWordForms(word){
   return Array.from(new Set(forms.filter(function(form){ return form.length>1 && form!==word; })));
 }
 function findPassageDefinition(word, ownWord){
+  var stored = getPassageDefinitionsCache();
   function localDefinition(form, personal){
-    return passageDefinitionText(personal && personal.释义, form)
+    var note = passageStudyNote(form);
+    var custom = passageDefinitionText(personal && personal.释义, form);
+    if(custom && custom===stored.get(form)){
+      custom = passageMeaning({ text:custom, provider:'有道词典' });
+    }
+    return custom
+      || (note && note.text)
       || passageDefinitionText(DICT[form], form)
       || passageDefinitionText(PRACTICE_DICT.definitions[form], form);
   }
   var definition = localDefinition(word, ownWord);
   if(definition) return { text:definition, word:word };
-  var stored = getPassageDefinitionsCache();
-  if(stored.has(word)) return { text:stored.get(word), word:word, provider:'有道词典' };
+  function cached(form){
+    return stored.has(form) ? { text:stored.get(form), word:form, provider:'有道词典' } : null;
+  }
+  var exact = cached(word);
+  if(passageMeaning(exact)) return exact;
   var forms = passageWordForms(word);
   for(var i=0;i<forms.length;i++){
     var form = forms[i];
     definition = localDefinition(form, passageVocabEntry(form));
     if(definition) return { text:definition, word:form };
-    if(stored.has(form)) return { text:stored.get(form), word:form, provider:'有道词典' };
+    var candidate = cached(form);
+    if(passageMeaning(candidate)) return candidate;
   }
-  return null;
+  return exact;
 }
 function positionPassagePop(pop, box){
   var width = pop.offsetWidth, height = pop.offsetHeight, gap = 8;
@@ -4086,55 +5730,182 @@ function positionPassagePop(pop, box){
   pop.style.left = Math.min(Math.max(box.left, gap), maxLeft)+'px';
   pop.style.top = (below>maxTop && above>=gap ? above : Math.min(Math.max(below, gap), maxTop))+'px';
 }
+function passageContextText(node){
+  if(node.nodeType===3) return node.nodeValue;
+  if(node.nodeName==='BR') return '\n';
+  if(node.nodeType===1 && node.hasAttribute('data-blank')){
+    var blank = node.textContent.match(/^选\s*(\d+)$/);
+    if(blank) return '〔'+blank[1]+'〕';
+  }
+  return Array.from(node.childNodes, passageContextText).join('');
+}
+function passageContext(anchor){
+  var host = anchor.closest('.review-original p, .review-option [lang="en"], .opt > span:last-child, .q-passage, .pc-body, .q-text, .review-question-text, .review-explanation');
+  if(!host) return null;
+  var range = document.createRange();
+  range.setStart(host, 0);
+  range.setEndBefore(anchor);
+  var offset = passageContextText(range.cloneContents()).length;
+  var text = passageContextText(host);
+  var start = 0, end = text.length;
+  if(passageSentenceSegmenter){
+    var segment = passageSentenceSegmenter.segment(text).containing(offset);
+    if(segment){ start = segment.index; end = start+segment.segment.length; }
+  } else {
+    var punctuation = /[.!?]+["”’')\]]*(?=\s|$)|\n+/g, match;
+    while((match = punctuation.exec(text))!==null){
+      if(match.index>=offset){ end = punctuation.lastIndex; break; }
+      if(punctuation.lastIndex<=offset) start = punctuation.lastIndex;
+    }
+  }
+  var wordEnd = offset + anchor.textContent.length;
+  var from = Math.max(start, offset-225), to = Math.min(end, wordEnd+225);
+  var original = host.closest('.review-original');
+  var pair = original && original.closest('[data-aligned]');
+  var paragraph = pair && pair.querySelector('.review-translation');
+  return {
+    before:(from>start ? '…' : '')+text.slice(from,offset).trimStart(),
+    word:anchor.textContent,
+    after:text.slice(wordEnd,to).trimEnd()+(to<end ? '…' : ''),
+    translation:paragraph ? paragraph.textContent.trim() : ''
+  };
+}
+function passageDetails(current, word){
+  var dialog = document.createElement('dialog');
+  dialog.className = 'passage-details';
+  dialog.setAttribute('aria-labelledby','passage-details-title');
+  dialog.innerHTML = '<div class="pd-layout"><div class="pd-head"><div class="pd-word">'
+    + '<h2 id="passage-details-title" lang="en" tabindex="-1" autofocus></h2><div class="pd-pronunciation" hidden><span class="pd-ipa" hidden></span>'
+    + '<button type="button" class="pd-speak" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5 6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8" stroke-linecap="round" stroke-linejoin="round"/></svg>朗读</button>'
+    + '</div></div><button type="button" class="pd-close" aria-label="返回查词卡片">×</button></div>'
+    + '<div class="pd-body"><section><h3>中文释义</h3><p class="pd-definition" role="status"></p><p class="pd-meta" hidden></p>'
+    + '<a class="pd-link" hidden rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 4h7v7m0-7-9 9m9 0v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h6" stroke-linecap="round" stroke-linejoin="round"/></svg>有道完整词条</a></section></div></div>';
+  var title = dialog.querySelector('h2'), source = dialog.querySelector('.pd-meta');
+  var body = dialog.querySelector('.pd-body');
+  var link = dialog.querySelector('.pd-link'), pronunciation = dialog.querySelector('.pd-pronunciation');
+  var speak = dialog.querySelector('.pd-speak'), ipa = dialog.querySelector('.pd-ipa');
+  title.textContent = word;
+  link.href = 'https://dict.youdao.com/result?word='+encodeURIComponent(word)+'&lang=en';
+  if(!IS_ANDROID_APP) link.target = '_blank';
+  speak.hidden = !window.speechSynthesis || typeof SpeechSynthesisUtterance!=='function';
+  speak.onclick = function(){
+    var note = passageStudyNote(word);
+    speakWord(word, note && note.accent);
+  };
+  dialog.querySelector('.pd-close').onclick = function(){ dialog.close(); };
+  dialog.addEventListener('click',function(event){ if(event.target===dialog) dialog.close(); });
+  dialog.addEventListener('close',function(){
+    if(activePassagePop!==current) return;
+    document.body.classList.remove('passage-details-open');
+    if(!current.anchor.isConnected){ hidePassagePop(); return; }
+    current.node.hidden = false;
+    positionPassagePop(current.node, current.anchor.getBoundingClientRect());
+    current.node.querySelector('.pp-more').focus({ preventScroll:true });
+  });
+  var context = passageContext(current.anchor);
+  if(context){
+    var example = el('section','pd-note','<h3>题中用法</h3><p lang="en"></p>');
+    var line = example.querySelector('p');
+    var mark = el('mark');
+    mark.textContent = context.word;
+    line.append(context.before, mark, context.after);
+    if(context.translation){
+      var translation = el('p');
+      translation.textContent = context.translation;
+      example.append(el('h3','pd-meta','对应段落译文'), translation);
+    }
+    body.appendChild(example);
+  }
+  var note = passageStudyNote(word);
+  if(note){
+    var bilingual = el('section','pd-note','<h3>双语例句</h3><p lang="en"></p><p></p>');
+    var lines = bilingual.querySelectorAll('p');
+    lines[0].textContent = note.example[0];
+    lines[1].textContent = note.example[1];
+    body.appendChild(bilingual);
+    var phrases = el('section',null,'<h3>常见搭配</h3><ul class="pd-phrases"></ul>');
+    note.phrases.forEach(function(item){
+      var phrase = el('li'), text = el('span');
+      text.lang = 'en';
+      text.textContent = item[0];
+      phrase.append(text, item[1]);
+      phrases.querySelector('ul').appendChild(phrase);
+    });
+    body.appendChild(phrases);
+  }
+  current.details = dialog;
+  current.updateDetails = function(definition, meaning, status){
+    dialog.querySelector('.pd-definition').textContent = meaning || status;
+    source.textContent = [
+      note && note.form ? '原形 '+note.form : (definition && definition.word!==word ? '参考原形 '+definition.word : ''),
+      note && note.variant ? '也写作 '+note.variant : '',
+      definition && definition.provider ? definition.provider+' · 速查摘要' : ''
+    ].filter(Boolean).join(' · ');
+    source.hidden = !source.textContent;
+    var phonetic = (note && note.ipa) || (PRACTICE_DICT.phonetics || {})[word];
+    ipa.textContent = typeof phonetic==='string' ? '/'+phonetic+'/' : '';
+    ipa.hidden = !ipa.textContent;
+    pronunciation.hidden = speak.hidden && ipa.hidden;
+  };
+  document.body.appendChild(dialog);
+  return dialog;
+}
 function showPassagePop(anchor){
   hidePassagePop();
   var word = anchor.dataset.w;
   var ownWord = passageVocabEntry(word);
   var ownDefinition = passageDefinitionText(ownWord && ownWord.释义, word);
   var definition = findPassageDefinition(word, ownWord);
-  var pop = el('div','passage-pop','<div class="hw" lang="en"></div><div class="zh" role="status"></div><div class="pp-source" hidden></div><div class="pp-row"><button class="pp-btn pp-close">关闭</button><button class="pp-btn pp-add" disabled>加入生词</button></div>');
+  var pop = el('div','passage-pop','<div class="pp-head"><div class="hw" lang="en"></div><button type="button" class="pp-close" aria-label="关闭查词">×</button></div><div class="zh" role="status"></div><div class="pp-row"><button type="button" class="pp-btn pp-more" aria-haspopup="dialog">查看详情</button><button type="button" class="pp-btn pp-add" disabled>加入生词</button></div>');
   pop.id = 'passage-pop';
-  var current = { node:pop, anchor:anchor, cancelLookup:null };
+  var current = { node:pop, anchor:anchor, cancelLookup:null, details:null };
   activePassagePop = current;
   var description = pop.querySelector('.zh');
-  var source = pop.querySelector('.pp-source');
   var add = pop.querySelector('.pp-add');
+  var meaning = '';
+  var status = '';
   pop.querySelector('.hw').textContent = word;
   pop.querySelector('.pp-close').onclick = hidePassagePop;
+  pop.querySelector('.pp-more').onclick = function(){
+    var dialog = current.details || passageDetails(current, word);
+    current.updateDetails(definition, meaning, status);
+    dialog.querySelector('.pd-link').hidden = navigator.onLine===false || word.length>80;
+    dialog.showModal();
+    document.body.classList.add('passage-details-open');
+    pop.hidden = true;
+  };
   add.textContent = ownDefinition ? '已在生词本' : (ownWord ? '补全释义' : '加入生词');
   document.body.appendChild(pop);
 
-  function showDefinition(result){
+  function showDefinition(result, message){
     definition = result;
-    description.textContent = result.text;
-    source.textContent = [result.word===word ? '' : '词形 '+result.word, result.provider].filter(Boolean).join(' · ');
-    source.hidden = !source.textContent;
-    add.disabled = !!ownDefinition;
-    positionPassagePop(pop, anchor.getBoundingClientRect());
+    meaning = passageMeaning(result);
+    status = message || '速查暂无完整释义，可查看词典完整词条。';
+    description.textContent = meaning ? meaning.split(/[；;\r\n]+/).slice(0,2).join('；') : status;
+    add.disabled = !!ownDefinition || !meaning;
+    if(current.updateDetails) current.updateDetails(definition, meaning, status);
+    if(!pop.hidden) positionPassagePop(pop, anchor.getBoundingClientRect());
   }
   if(definition) showDefinition(definition);
   else if(navigator.onLine===false || word.length>80){
-    description.textContent = navigator.onLine===false ? '离线词库暂无释义，联网后可再试。' : '暂未找到释义。';
-    positionPassagePop(pop, anchor.getBoundingClientRect());
+    showDefinition(null, navigator.onLine===false ? '离线词库暂无释义。' : '暂未找到释义。');
   } else {
-    description.textContent = '正在查词…';
-    positionPassagePop(pop, anchor.getBoundingClientRect());
+    showDefinition(null, '正在查词…');
     current.cancelLookup = lookupWordOnline(word, function(entry){
       if(entry){
         showDefinition({ text:entry, word:word, provider:'有道词典' });
         rememberPassageDefinition(word, entry);
       } else {
-        description.textContent = entry==='' ? '暂未找到释义，可在生词本手动添加。' : '暂时无法联网查词，请稍后再试。';
-        positionPassagePop(pop, anchor.getBoundingClientRect());
+        showDefinition(null, entry==='' ? '速查暂无释义。' : '暂时无法联网查词。');
       }
     });
   }
   add.onclick = function(){
-    if(!definition || add.disabled) return;
+    if(!meaning || add.disabled) return;
     add.disabled = true;
     Promise.resolve().then(function(){
-      if(ownWord) return updateRecord('words', ownWord._id, { 释义:definition.text });
-      return addRecord('words', { 单词:word, 释义:definition.text, 掌握度:'生疏', 添加日期:todayStr() });
+      if(ownWord) return updateRecord('words', ownWord._id, { 释义:meaning });
+      return addRecord('words', { 单词:word, 释义:meaning, 掌握度:'生疏', 添加日期:todayStr() });
     }).then(function(){
       markSyncing(); if(!ONLINE) setSync('offline');
       toast(ownWord ? '释义已补全' : '已加入生词本');
@@ -4148,7 +5919,7 @@ function showPassagePop(anchor){
 /* 有道仅提供跨域 JSONP，隔离在无同源权限的临时 iframe 中。 */
 function lookupWordOnline(word, onResult){
   var frame = document.createElement('iframe');
-  var url = 'https://dict.youdao.com/suggest?num=1&ver=3.0&doctype=json&callback=english2DictionaryResult&q='+encodeURIComponent(word);
+  var url = 'https://dict.youdao.com/suggest?num=5&ver=3.0&doctype=json&callback=english2DictionaryResult&q='+encodeURIComponent(word);
   frame.hidden = true;
   frame.setAttribute('sandbox','allow-scripts');
   frame.referrerPolicy = 'no-referrer';
@@ -4182,13 +5953,16 @@ function lookupWordOnline(word, onResult){
   return cancel;
 }
 function hidePassagePop(){
-  if(!activePassagePop) return;
-  if(activePassagePop.cancelLookup) activePassagePop.cancelLookup();
-  activePassagePop.node.remove();
+  var current = activePassagePop;
+  if(!current) return;
   activePassagePop = null;
+  if(current.cancelLookup) current.cancelLookup();
+  if(current.details) current.details.remove();
+  document.body.classList.remove('passage-details-open');
+  current.node.remove();
 }
 document.addEventListener('click', function(e){
-  if(activePassagePop && activePassagePop.node.contains(e.target)) return;
+  if(activePassagePop && (activePassagePop.node.contains(e.target) || (activePassagePop.details && activePassagePop.details.contains(e.target)))) return;
   var word = passageWordTarget(e.target);
   if(word){
     var selection = window.getSelection();
@@ -4199,12 +5973,14 @@ document.addEventListener('click', function(e){
 });
 document.addEventListener('scroll', function(e){
   var current = activePassagePop;
-  if(!current || current.node.contains(e.target)) return;
+  if(!current || current.node.hidden || current.node.contains(e.target)) return;
   var box = current.anchor.getBoundingClientRect();
   if(!current.anchor.isConnected || box.bottom<0 || box.top>window.innerHeight) hidePassagePop();
   else positionPassagePop(current.node, box);
 }, true);
-window.addEventListener('resize', hidePassagePop);
+window.addEventListener('resize', function(){
+  if(activePassagePop && !activePassagePop.node.hidden) hidePassagePop();
+});
 
 function submitQuiz(v){
   var p = practiceState.paper;
@@ -4338,6 +6114,7 @@ function readingReviewParagraphs(text){
 }
 function readingReviewPair(original, translation){
   var pair = el('div','review-pair'+(original.length && translation.length ? '' : ' single'));
+  if(original.length===1 && translation.length===1) pair.setAttribute('data-aligned','');
   if(original.length){
     var english = el('div','review-original');
     english.lang = 'en';
@@ -4648,12 +6425,12 @@ function renderWords(){
   if(managing) renderManage(); else renderFlash();
 }
 
-function speakWord(w){
+function speakWord(w, language){
   try{
     if(!window.speechSynthesis) return;
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(w);
-    u.lang = 'en-US'; u.rate = 0.9;
+    u.lang = language || 'en-US'; u.rate = 0.9;
     speechSynthesis.speak(u);
   }catch(e){}
 }
@@ -4845,6 +6622,7 @@ function toggleStudyDialog(dialogId, overlayId, open, openerId){
 }
 function openDrawer(on){ toggleStudyDialog('drawer', 'overlay', on, 'btn-drawer'); }
 function dismissStudyLayer(){
+  if(activePassagePop && activePassagePop.details && activePassagePop.details.open){ activePassagePop.details.close(); return true; }
   if(activePassagePop){ hidePassagePop(); return true; }
   if($('focus-sheet').classList.contains('on')){ closeFocusSheet(); return true; }
   if($('drawer').classList.contains('on')){ openDrawer(false); return true; }
